@@ -310,3 +310,232 @@
 @media(prefers-reduced-motion:reduce){
   .crop-section .crop-card img,.crop-section .crop-card h4::after,.crop-section .carousel-arrow{transition:none}
 }
+
+
+/* SeedSync carousel refinement: three-photo framing, active state, one-screen spacing */
+/* Photography, carousel controls and JS hooks are unchanged. */
+@media(min-width:1101px){
+  .crop-section.seedling,
+  .crop-section.equipment{
+    --carousel-visible:3;
+    --carousel-card-width:min(
+      calc((100vw - var(--pad-x) * 2 - var(--carousel-gap) * 2) / 3),
+      calc(max(172px, 100svh - 370px) * 1.25)
+    );
+  }
+  .crop-section.equipment{
+    --carousel-card-width:min(
+      calc((100vw - var(--pad-x) * 2 - var(--carousel-gap) * 2) / 3),
+      calc(max(205px, 100svh - 240px) * 1.25)
+    );
+  }
+  .crop-section .crop-track{
+    width:min(100%,calc(var(--carousel-card-width) * 3 + var(--carousel-gap) * 2));
+    max-width:100%;
+    flex:0 1 auto;
+    margin-inline:0;
+  }
+  .crop-section .crop-card{flex:0 0 var(--carousel-card-width)}
+  .crop-section.equipment .crop-card{flex:0 0 var(--carousel-card-width)}
+}
+.crop-section.seedling,
+.crop-section.equipment{
+  justify-content:flex-start;
+  gap:clamp(7px,1.15vh,13px);
+  padding-bottom:clamp(24px,3.3vh,37px);
+}
+.crop-section .crop-head{
+  align-items:center;
+  column-gap:clamp(17px,2.4vw,38px);
+}
+.crop-section .crop-head-title{min-width:0}
+.crop-section .crop-title{
+  font-size:clamp(32px,3.25vw,59px);
+  line-height:1.07;
+}
+.crop-section .crop-head .section-kicker{
+  margin-bottom:clamp(5px,.8vh,9px);
+  padding:5px 12px;
+}
+.crop-section.seedling .crop-summary{
+  gap:clamp(8px,1.35vw,22px);
+  grid-template-columns:1fr 1fr 1.18fr;
+}
+.crop-section.seedling .crop-summary-metric strong{
+  font-size:clamp(22px,1.73vw,31px);
+  line-height:1.13
+}
+.crop-section.seedling .crop-summary-metric:last-child strong{
+  font-size:clamp(20px,1.55vw,27px)
+}
+.crop-section.seedling .crop-summary-metric span{
+  font-size:clamp(14px,.97vw,17px);
+  line-height:1.32
+}
+.crop-section.seedling .crop-summary-metric:last-child{
+  opacity:.82
+}
+.crop-section.seedling .crop-data-panel{
+  padding-block:clamp(9px,1.3vh,14px);
+  margin:0;
+  gap:clamp(14px,2.2vw,35px);
+}
+.crop-section.seedling .crop-data-panel h3{
+  font-size:clamp(29px,2.45vw,44px);
+  line-height:1.05
+}
+.crop-section.seedling .crop-data-panel dd{
+  font-size:clamp(16px,1.21vw,21px);
+  line-height:1.22
+}
+.crop-section .crop-card img{
+  aspect-ratio:5/4;
+  border-radius:14px;
+  outline:3px solid transparent;
+  outline-offset:-4px;
+  transition:outline-color .18s ease,transform .25s ease;
+}
+.crop-section.seedling .crop-card.is-current img{
+  outline-color:var(--green);
+}
+.crop-section.seedling .crop-card.is-current .meta{
+  font-weight:700;
+  color:var(--navy);
+}
+.crop-section .crop-card .meta{
+  font-size:clamp(13px,.88vw,15px);
+  line-height:1.22;
+  margin-top:clamp(6px,.75vh,9px)
+}
+.crop-section .crop-card h4{
+  font-size:clamp(22px,1.64vw,29px);
+  margin-top:4px;
+  line-height:1.16;
+}
+.crop-section .crop-card h4::after{
+  width:35px;height:35px;
+  flex-basis:35px;
+}
+.crop-section .carousel-footer{
+  width:100%;
+  margin-top:auto;
+  flex:0 0 auto;
+  padding-top:2px;
+}
+.crop-section .carousel-count{
+  font-size:clamp(14px,.99vw,17px)
+}
+.crop-section.seedling .section-actions{
+  margin-top:0;
+  gap:8px 23px;
+}
+.crop-section.seedling .section-actions .text-link{
+  min-height:25px;
+  font-size:clamp(15px,1vw,17px)
+}
+.crop-section.equipment .crop-head{
+  grid-template-columns:minmax(0,1fr) minmax(190px,255px) auto;
+  align-items:center;
+}
+.crop-section.equipment .crop-head-note{
+  justify-self:end;
+  max-width:255px;
+  font-size:clamp(15px,1vw,17px);
+  line-height:1.4;
+}
+.crop-section.equipment .carousel-controls{
+  justify-self:end;
+}
+.crop-section.equipment .crop-track{
+  margin-top:clamp(9px,1.55vh,20px);
+}
+.crop-section.equipment .crop-card .meta{
+  opacity:.87;
+}
+
+/* Two fully visible photos on tablet, without revealing extra cards. */
+@media(min-width:701px) and (max-width:1100px){
+  .crop-section.seedling,.crop-section.equipment{
+    --carousel-card-width:min(
+      calc((100vw - 48px - var(--carousel-gap)) / 2),
+      calc(max(165px,100svh - 400px) * 1.25)
+    );
+  }
+  .crop-section.equipment{
+    --carousel-card-width:min(
+      calc((100vw - 48px - var(--carousel-gap)) / 2),
+      calc(max(190px,100svh - 285px) * 1.25)
+    );
+  }
+  .crop-section .crop-track{
+    width:min(100%,calc(var(--carousel-card-width) * 2 + var(--carousel-gap)));
+    max-width:100%;
+  }
+  .crop-section .crop-card,
+  .crop-section.equipment .crop-card{
+    flex:0 0 var(--carousel-card-width);
+  }
+  .crop-section.equipment .crop-head{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .crop-section.equipment .crop-head-note{display:none}
+}
+@media(max-width:900px){
+  .crop-section.seedling .crop-summary-metric strong{font-size:clamp(20px,2.8vw,28px)}
+  .crop-section.seedling .crop-summary-metric:last-child strong{font-size:clamp(19px,2.5vw,24px)}
+  .crop-section .crop-title{font-size:clamp(30px,4.2vw,47px)}
+  .crop-section.seedling .crop-data-panel{
+    padding:10px 14px;
+    gap:12px;
+  }
+  .crop-section.seedling .crop-data-panel h3{font-size:clamp(27px,3.7vw,39px)}
+}
+@media(max-width:700px){
+  .crop-section .crop-title{font-size:clamp(25px,6.7vw,37px)}
+  .crop-section .crop-track{width:100%}
+  .crop-section .crop-card,
+  .crop-section.equipment .crop-card{
+    flex:0 0 min(78vw,calc(max(165px,100svh - 380px) * 1.25));
+  }
+  .crop-section.seedling .crop-summary{
+    grid-template-columns:1fr 1fr 1.05fr;
+  }
+  .crop-section.seedling .crop-summary-metric strong{font-size:20px}
+  .crop-section.seedling .crop-summary-metric:last-child strong{font-size:18px}
+  .crop-section .crop-card .meta{font-size:13px}
+  .crop-section .crop-card h4{font-size:21px}
+  .crop-section.equipment .crop-head{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  .crop-section.equipment .crop-head-note{display:none}
+  .crop-section.equipment .crop-card{
+    flex-basis:min(78vw,calc(max(185px,100svh - 275px) * 1.25));
+  }
+  .crop-section.equipment .crop-track{margin-top:5px}
+}
+@media(max-height:715px) and (min-width:701px){
+  .crop-section.seedling,.crop-section.equipment{
+    padding-top:13px;padding-bottom:20px;
+    gap:6px
+  }
+  .crop-section .crop-head .section-kicker{padding-block:4px;margin-bottom:4px}
+  .crop-section .crop-title{font-size:clamp(30px,2.7vw,47px)}
+  .crop-section.seedling .crop-data-panel{padding-block:7px}
+  .crop-section .crop-card h4::after{width:30px;height:30px;flex-basis:30px}
+  .crop-section.equipment .crop-track{margin-top:5px}
+}
+@media(max-height:620px){
+  .crop-section.seedling,.crop-section.equipment{
+    height:auto;
+    min-height:calc(100svh - 78px);
+    overflow:visible
+  }
+}
+@media(max-height:620px) and (max-width:600px){
+  .crop-section.seedling,.crop-section.equipment{
+    min-height:calc(100svh - 68px)
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .crop-section .crop-card img{transition:none}
+}
