@@ -26,4 +26,17 @@
   .scroll-hold-track.is-scroll-pinned > #products{
     overflow:hidden;
   }
+  /* Growers receives exactly one screen-sized sticky stage and its own hold */
+  .scroll-hold-track.is-scroll-pinned[data-scroll-hold="growers"]{
+    height:calc(100svh + clamp(320px,65svh,720px));
+  }
+  .scroll-hold-track.is-scroll-pinned > #growers{
+    position:sticky;
+    top:0;
+    height:100svh;
+    min-height:100svh;
+    margin:0;
+    box-sizing:border-box;
+  }
+
 }
