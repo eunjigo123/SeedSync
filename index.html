@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="video-enhancements.css">
   <link rel="stylesheet" href="showcase-scenes.css">
   <link rel="stylesheet" href="carousel-showcase.css">
+  <link rel="stylesheet" href="why-now.css">
 </head>
 <body>
 <header class="site-header hero-header" id="header">
@@ -101,50 +102,35 @@
     </div>
   </section>
 
-  <section class="problem-story" id="problem" data-section="problem">
-    <div class="problem-intro section reveal">
-      <p class="section-kicker">WHY IT MATTERS</p>
-      <h2 class="section-title green-title">모든 작물에<br>같은 환경을 줄 수는 없습니다.</h2>
-      <p>종자와 작물마다 필요한 온도와 수분, 광 환경과 생육 조건은 다릅니다.<br>그 차이를 사람이 매번 확인하고 맞추는 것은 생각보다 많은 시간과 경험을 요구합니다.</p>
-    </div>
+  <section class="why-now-story" id="problem" data-section="problem" aria-labelledby="whyNowHeadline">
+    <div class="why-now-shell">
+      <header class="why-now-heading reveal">
+        <p class="why-now-kicker">WHY NOW / AGRICULTURAL RISK</p>
+        <h2 class="why-now-title" id="whyNowHeadline">
+          기후위기를 피하려 시설화할수록<br>
+          <span class="why-now-title-focus">농가의 비용 부담은 커집니다</span>
+        </h2>
+      </header>
 
-    <div class="problem-scroll">
-      <div class="problem-sticky" id="problemStage">
-        <div class="problem-visual" aria-hidden="true">
-          <svg viewBox="0 0 640 640">
-            <g class="problem-icon icon-crops active" data-problem-icon="0">
-              <path d="M320 500V210"/><path d="M320 310c-105-10-155-72-160-145 82-3 148 43 160 145Z"/><path d="M320 360c105-10 155-72 160-145-82-3-148 43-160 145Z"/>
-              <circle cx="320" cy="500" r="10"/><circle cx="160" cy="165" r="8"/><circle cx="480" cy="215" r="8"/>
-            </g>
-            <g class="problem-icon icon-environment" data-problem-icon="1">
-              <path d="M130 430c70-100 115 30 180-78s116 4 202-132"/><path d="M120 505h400M180 505v-90M320 505V300M460 505V220"/>
-              <circle cx="180" cy="415" r="10"/><circle cx="320" cy="300" r="10"/><circle cx="460" cy="220" r="10"/>
-            </g>
-            <g class="problem-icon icon-repeat" data-problem-icon="2">
-              <path d="M210 235c70-75 190-75 260 0l35 40M505 275v-82M505 275h-82"/><path d="M430 405c-70 75-190 75-260 0l-35-40M135 365v82M135 365h82"/>
-              <path d="M320 215s-72 84-72 142a72 72 0 0 0 144 0c0-58-72-142-72-142Z"/>
-            </g>
-          </svg>
+      <div class="why-now-main">
+        <div class="why-now-metric reveal">
+          <p class="why-now-metric-label">AGRICULTURAL ELECTRICITY PRICE</p>
+          <strong class="why-now-metric-figure" aria-label="92.7퍼센트 상승">+92.7%</strong>
+          <p class="why-now-metric-explain">농사용(을) 저압 전력량요금 단가 상승</p>
+          <p class="why-now-metric-period">2021년 34.2원 → 2025년 65.9원/kWh</p>
         </div>
-        <div class="problem-copy">
-          <span class="problem-number" id="problemNumber">01</span>
-          <p class="problem-label" id="problemLabel">DIFFERENT CROPS</p>
-          <h3 id="problemTitle">작물마다 다릅니다.</h3>
-          <p id="problemDescription">인삼과 고추가 같은 환경을 필요로 하지 않듯, 종자마다 발아와 초기 생육에 필요한 조건이 다릅니다.</p>
-          <strong id="problemMeta">온도 · 수분 · 습도 · 광 환경</strong>
+
+        <div class="why-now-context reveal">
+          <p class="why-now-context-kicker">THE FARMER'S DILEMMA</p>
+          <h3>노지에서는 기후 위험<br>시설에서는 에너지 비용 부담</h3>
+          <p>외부 기후의 영향을 줄이기 위한 시설재배에도 초기 설비 투자와 지속적인 운영비가 필요합니다</p>
         </div>
       </div>
-      <div class="problem-steps" aria-hidden="true">
-        <article class="problem-step" data-problem="0"></article>
-        <article class="problem-step" data-problem="1"></article>
-        <article class="problem-step" data-problem="2"></article>
-        <article class="problem-step final" data-problem="3"></article>
-      </div>
-    </div>
 
-    <div class="problem-message section" id="problemMessage">
-      <h2 class="section-title green-title">작물의 가능성이<br>환경 때문에 흔들리지 않도록.</h2>
-      <p>SeedSync는 육묘의 첫 단계부터 작물에 필요한 환경을 일정하게 만드는 방법을 설계합니다.</p>
+      <footer class="why-now-conclusion reveal">
+        <strong>농업 전체를 바꾸기보다 육묘 단계부터 자동화합니다</strong>
+        <p class="why-now-source">출처  인천광역시교육청 「2026년도 교육비특별회계 예산편성 기본지침」 87쪽  ·  농사용(을) 저압 전력량요금 단가 비교, 기본요금 등 제외  ·  상승률 자체 산출</p>
+      </footer>
     </div>
   </section>
 
