@@ -89,27 +89,6 @@ if (reduceMotion) {
   $$('.reveal').forEach((el) => revealObserver.observe(el));
 }
 
-/* Products keep the existing split, but give the flagship priority. */
-const productSplit = $('#productSplit');
-$$('[data-product-choice]').forEach((choice) => {
-  const activate = () => productSplit?.setAttribute('data-active', choice.dataset.productChoice || '');
-  choice.addEventListener('pointerenter', activate);
-  choice.addEventListener('focusin', activate);
-});
-productSplit?.addEventListener('pointerleave', () => productSplit.setAttribute('data-active', 'system'));
-
-const hotspotPanel = $('#hotspotPanel');
-$$('.hotspot').forEach((hotspot) => {
-  const choose = () => {
-    $$('.hotspot').forEach((item) => item.classList.toggle('active', item === hotspot));
-    if (!hotspotPanel) return;
-    const number = hotspot.textContent?.trim() || '';
-    hotspotPanel.innerHTML = `<b>${number}</b><span>${hotspot.dataset.hotspot || ''}</span>`;
-  };
-  hotspot.addEventListener('click', choose);
-  hotspot.addEventListener('focus', choose);
-});
-
 /* Built for Real Farming: sticky product, feature layers change with scroll. */
 const farmTechStage = $('#farmTechStage');
 const farmTechSteps = $$('.farm-tech-step');
