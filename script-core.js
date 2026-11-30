@@ -103,42 +103,6 @@ if (farmTechSteps.length) {
   farmTechSteps.forEach((step) => farmObserver.observe(step));
 }
 
-/* Why SeedOptima: existing sticky value engine + clickable tabs. */
-const valueSteps = $$('.value-step');
-const valueNumber = $('#valueNumber');
-const valueTitle = $('#valueTitle');
-const valueDescription = $('#valueDescription');
-const valueProgressDots = $$('.value-progress i');
-const valueTabs = $$('.value-tab');
-let currentValueIndex = 0;
-
-const setValueStep = (index) => {
-  const step = valueSteps[index];
-  if (!step) return;
-  currentValueIndex = index;
-  if (valueNumber) valueNumber.textContent = step.dataset.valueNumber || '';
-  if (valueTitle) valueTitle.textContent = step.dataset.valueTitle || '';
-  if (valueDescription) valueDescription.textContent = step.dataset.valueDescription || '';
-  valueProgressDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-  valueTabs.forEach((tab, i) => tab.classList.toggle('active', i === index));
-  valueSteps.forEach((item, i) => item.classList.toggle('is-current', i === index));
-};
-setValueStep(0);
-
-if (valueSteps.length > 1) {
-  const valueObserver = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    const index = valueSteps.indexOf(visible.target);
-    if (index >= 0) setValueStep(index);
-  }, { threshold: [0.2, 0.45, 0.7], rootMargin: '-38% 0px -38% 0px' });
-  valueSteps.forEach((step) => valueObserver.observe(step));
-}
-valueTabs.forEach((tab, index) => tab.addEventListener('click', () => {
-  setValueStep(index);
-  valueSteps[index]?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-}));
-
 /* Native dialogs */
 const productDialog = $('#productDialog');
 const proofDialog = $('#proofDialog');
