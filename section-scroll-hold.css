@@ -40,3 +40,21 @@
   }
 
 }
+
+
+/* Growers solution stage stays pinned for one scroll beat on desktop
+   Its 700px threshold is independent of the B/configuration sections */
+@media(min-width:1101px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
+  .scroll-hold-track.is-scroll-pinned[data-scroll-hold="growers"]{
+    height:calc(100svh + clamp(320px,65svh,720px));
+    overflow:visible;
+  }
+  .scroll-hold-track.is-scroll-pinned[data-scroll-hold="growers"] > #growers{
+    position:sticky;
+    top:0;
+    height:100svh;
+    min-height:100svh;
+    margin:0;
+    box-sizing:border-box;
+  }
+}
