@@ -147,15 +147,34 @@
 
 /* 02 | Full-height crop photograph and independent editorial copy */
 #problem-response.why-now-response{
+  display:block;
+  min-height:100svh;
+  background:var(--paper);
+  color:var(--navy);
+  scroll-margin-top:0;
+  overflow:visible;
+}
+#problem-response > .why-now-response-stage{
   display:grid;
   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   grid-template-rows:minmax(0,1fr);
-  height:calc(100svh - 70px);
+  width:100%;
+  height:100svh;
   min-height:0;
+  padding-top:var(--wn-header-height,70px);
+  box-sizing:border-box;
   background:var(--paper);
-  color:var(--navy);
-  scroll-margin-top:70px;
   overflow:hidden;
+}
+/* One scroll beat, then release naturally to the B video section */
+#problem-response.is-scroll-pinned{
+  height:calc(100svh + clamp(300px,55svh,630px));
+  min-height:0;
+}
+#problem-response.is-scroll-pinned > .why-now-response-stage{
+  position:sticky;
+  top:0;
+  height:100svh;
 }
 #problem-response .why-now-response-media{
   position:relative;
@@ -344,10 +363,15 @@
   #problem .why-now-risk-copy{max-width:660px;padding-bottom:0}
   #problem .why-now-risk-copy h3{font-size:clamp(30px,5vw,43px)}
   #problem-response.why-now-response{
+    min-height:0;
+    height:auto;
+  }
+  #problem-response > .why-now-response-stage{
     grid-template-columns:1fr;
     grid-template-rows:auto auto;
     height:auto;
     min-height:0;
+    padding-top:0;
     overflow:visible;
   }
   #problem-response .why-now-response-media{
@@ -407,6 +431,12 @@
 @media(max-width:900px), (max-height:699px){
   #problem.is-scroll-pinned{height:auto;overflow:visible}
   #problem.is-scroll-pinned > .why-now-shell{position:relative;top:auto;height:auto}
+  #problem-response.is-scroll-pinned{height:auto;min-height:0}
+  #problem-response.is-scroll-pinned > .why-now-response-stage{
+    position:relative;
+    top:auto;
+    height:auto;
+  }
 }
 
 /* Smaller landscape windows use content height rather than clipping the copy */
@@ -414,6 +444,10 @@
   #problem-response.why-now-response{
     height:auto;
     min-height:calc(100svh - 70px);
+  }
+  #problem-response > .why-now-response-stage{
+    height:auto;
+    min-height:100svh;
     grid-template-rows:auto;
     overflow:visible;
   }
