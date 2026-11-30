@@ -4,23 +4,41 @@
 
 #problem.why-now-story{
   position:relative;
-  display:flex;
-  align-items:center;
-  min-height:calc(100svh - 78px);
-  padding:clamp(52px,7.2vh,88px) var(--pad-x) clamp(32px,5vh,64px);
+  display:block;
+  min-height:100svh;
+  padding:0;
   background:var(--navy);
   color:var(--paper);
-  scroll-margin-top:78px;
-  overflow:hidden;
+  scroll-margin-top:0;
+  overflow:clip;
   box-sizing:border-box;
 }
 #problem .why-now-shell{
   width:100%;
-  max-width:1550px;
-  margin-inline:auto;
+  max-width:none;
+  min-height:100svh;
+  margin:0;
+  padding:clamp(104px,13.5svh,142px) var(--pad-x) clamp(34px,5svh,59px);
+  box-sizing:border-box;
   display:flex;
   flex-direction:column;
-  gap:clamp(42px,7.2vh,82px);
+  justify-content:space-between;
+  gap:clamp(42px,6svh,74px);
+}
+#problem .why-now-shell > *{
+  width:100%;
+  max-width:1550px;
+  margin-inline:auto;
+}
+/* One desktop scroll beat: sticky naturally releases at the end of this section */
+#problem.is-scroll-pinned{
+  height:calc(100svh + clamp(300px,62svh,660px));
+  overflow:visible;
+}
+#problem.is-scroll-pinned > .why-now-shell{
+  position:sticky;
+  top:0;
+  height:100svh;
 }
 #problem .why-now-heading{
   max-width:1480px;
@@ -52,7 +70,7 @@
 #problem .why-now-stat-layout{
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  align-items:end;
+  align-items:start;
   gap:clamp(55px,8vw,150px);
 }
 #problem .why-now-metric{
@@ -100,7 +118,8 @@
 #problem .why-now-risk-copy{
   min-width:0;
   max-width:580px;
-  padding-bottom:clamp(6px,1.5vh,20px);
+  padding-top:clamp(5px,1.7vh,16px);
+  padding-bottom:0;
 }
 #problem .why-now-context-kicker{
   margin-bottom:clamp(14px,2.3vh,25px);
@@ -286,8 +305,11 @@
 
 /* Shorter desktop viewports: preserve the complete message without crowding */
 @media(min-width:901px) and (max-height:820px){
-  #problem.why-now-story{padding-block:clamp(30px,5vh,56px)}
-  #problem .why-now-shell{gap:clamp(23px,4.5vh,45px)}
+  #problem .why-now-shell{
+    padding-top:clamp(97px,12.8svh,120px);
+    padding-bottom:clamp(22px,3.8vh,42px);
+    gap:clamp(34px,5vh,52px);
+  }
   #problem .why-now-kicker{margin-bottom:14px}
   #problem .why-now-title{font-size:clamp(47px,4vw,72px)}
   #problem .why-now-metric-figure{font-size:clamp(108px,11.3vw,198px);margin-bottom:15px}
@@ -309,11 +331,15 @@
 }
 @media(max-width:900px){
   #problem.why-now-story{
-    min-height:calc(100svh - 78px);
-    padding:clamp(48px,8vh,88px) 28px 38px;
+    min-height:100svh;
     overflow:visible;
   }
-  #problem .why-now-shell{gap:clamp(42px,6vh,65px)}
+  #problem .why-now-shell{
+    min-height:100svh;
+    height:auto;
+    padding:clamp(104px,13svh,144px) 28px 47px;
+    gap:clamp(42px,6vh,65px);
+  }
   #problem .why-now-title{font-size:clamp(39px,6vw,60px)}
   #problem .why-now-stat-layout{grid-template-columns:1fr;gap:36px}
   #problem .why-now-metric-figure{font-size:clamp(98px,19vw,171px)}
@@ -327,8 +353,12 @@
   #problem-response .why-now-response-copy h2{font-size:clamp(42px,6.4vw,65px)}
 }
 @media(max-width:760px){
-  #problem.why-now-story{min-height:calc(100svh - 68px);padding:48px 20px 32px;scroll-margin-top:68px}
-  #problem .why-now-shell{gap:39px}
+  #problem.why-now-story{min-height:100svh;scroll-margin-top:0}
+  #problem .why-now-shell{
+    min-height:100svh;
+    padding:clamp(94px,13svh,130px) 20px 42px;
+    gap:39px;
+  }
   #problem .why-now-kicker,
   #problem-response .why-now-kicker{font-size:15px;letter-spacing:.075em}
   #problem .why-now-title{font-size:clamp(36px,8.2vw,57px);line-height:1.2}
@@ -356,4 +386,10 @@
 @media(prefers-reduced-motion:reduce){
   #problem-response .why-now-response-media img,
   #problem-response .why-now-response-link span{transition:none;transform:none}
+}
+
+/* Keep a natural flow when there is insufficient room for one pinned screen */
+@media(max-width:900px), (max-height:699px){
+  #problem.is-scroll-pinned{height:auto;overflow:visible}
+  #problem.is-scroll-pinned > .why-now-shell{position:relative;top:auto;height:auto}
 }
