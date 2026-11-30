@@ -1,6 +1,6 @@
 /* SeedSync | Custom Configuration & Built for Growers
-   Replaces legacy Products / Flagship visual sections only
-   Existing brand palette and font variables are used without overrides */
+   Only existing brand palette and typography variables are used
+   The custom section contains no photo or product media placeholder */
 
 #products.configuration-section,
 #growers.growers-section{
@@ -11,27 +11,30 @@
   scroll-margin-top:0;
 }
 #products.configuration-section{
-  display:grid;
-  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+  display:flex;
   align-items:stretch;
-  gap:clamp(35px,4.8vw,85px);
   background:var(--navy);
   color:var(--paper);
-  padding:clamp(112px,13svh,157px) clamp(26px,4.5vw,84px) clamp(48px,7svh,84px);
+  padding:clamp(98px,11.3svh,136px) clamp(25px,4.3vw,84px) clamp(27px,4.4svh,55px);
 }
-#products .configuration-copy{
+#products .configuration-shell{
   display:flex;
   flex-direction:column;
   justify-content:center;
-  align-items:flex-start;
-  min-width:0;
-  max-width:750px;
+  width:100%;
+  max-width:1690px;
+  margin:auto;
+  gap:clamp(21px,3.2svh,36px);
+}
+#products .configuration-heading{
+  max-width:1560px;
+  scroll-margin-top:90px;
 }
 #products .configuration-eyebrow,
 #growers .growers-eyebrow{
-  margin:0 0 clamp(25px,3.4vh,39px);
+  margin:0 0 clamp(13px,2svh,23px);
   font-family:var(--font-display);
-  font-size:clamp(16px,1.15vw,20px);
+  font-size:clamp(15px,1.1vw,19px);
   line-height:1.35;
   letter-spacing:.075em;
 }
@@ -41,68 +44,143 @@
   margin:0;
   font-family:var(--font-display);
   font-weight:400;
-  line-height:1.18;
+  line-height:1.16;
   letter-spacing:-.033em;
   word-break:keep-all;
   overflow-wrap:break-word;
 }
 #products .configuration-title{
-  max-width:750px;
-  font-size:clamp(44px,4.2vw,76px);
+  max-width:1460px;
+  font-size:clamp(46px,4vw,73px);
   color:var(--paper);
 }
-#products .configuration-title span{display:block;color:var(--blue)}
+#products .configuration-title span{color:var(--blue)}
 #products .configuration-intro{
-  margin:clamp(25px,4vh,49px) 0 0;
-  max-width:640px;
+  margin:clamp(15px,2.4svh,27px) 0 0;
+  max-width:1200px;
   font-family:var(--font-body);
-  font-size:clamp(19px,1.4vw,24px);
-  line-height:1.7;
+  font-size:clamp(18px,1.36vw,23px);
+  line-height:1.65;
   color:var(--paper);
   word-break:keep-all;
 }
 #products .configuration-choices{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(25px,4vw,65px);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(13px,1.5vw,26px);
   width:100%;
-  margin-top:clamp(36px,6vh,66px);
 }
-#products .configuration-choice{min-width:0}
+#products .configuration-choice{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:clamp(20px,3vw,54px);
+  min-height:clamp(223px,27svh,280px);
+  padding:clamp(23px,2.8vw,43px);
+  box-sizing:border-box;
+  background:rgba(245,247,244,.09);
+  border:1px solid rgba(245,247,244,.26);
+  color:var(--paper);
+  transition:background-color .25s ease;
+}
+#products .configuration-choice--standard:hover{
+  background:rgba(245,247,244,.135);
+}
+#products .configuration-choice--custom{
+  background:var(--paper);
+  border-color:var(--paper);
+  color:var(--navy);
+}
+#products .configuration-choice-copy{flex:1;min-width:0}
 #products .configuration-choice-label{
   display:block;
-  margin:0 0 13px;
+  margin:0 0 clamp(13px,2svh,21px);
   font-family:var(--font-display);
-  font-size:clamp(14px,1.08vw,19px);
-  letter-spacing:.055em;
+  font-size:clamp(14px,1.1vw,19px);
+  line-height:1.4;
+  letter-spacing:.04em;
   color:var(--blue);
 }
-#products .configuration-choice strong{
-  display:block;
+#products .configuration-choice--custom .configuration-choice-label{color:var(--navy)}
+#products .configuration-choice h3{
+  margin:0;
   font-family:var(--font-display);
   font-weight:400;
-  font-size:clamp(25px,1.8vw,34px);
-  line-height:1.35;
-  color:var(--paper);
+  font-size:clamp(31px,2.42vw,45px);
+  line-height:1.25;
+  color:inherit;
   word-break:keep-all;
 }
-#products .configuration-choice p{
-  margin:clamp(10px,1.5vh,18px) 0 0;
-  max-width:300px;
+#products .configuration-choice-copy > p:last-child{
+  margin:clamp(14px,2.4svh,22px) 0 0;
   font-family:var(--font-body);
-  font-size:clamp(16px,1.1vw,19px);
+  font-size:clamp(18px,1.28vw,22px);
   line-height:1.65;
-  color:var(--paper);
-  opacity:.89;
+  color:inherit;
   word-break:keep-all;
+}
+#products .configuration-choice-graphic{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+}
+#products .configuration-tray{
+  display:grid;
+  grid-template-columns:repeat(4,clamp(18px,1.38vw,25px));
+  gap:clamp(8px,.7vw,13px);
+  padding:clamp(12px,1.2vw,20px);
+  border:1px solid currentColor;
+  color:var(--paper);
+}
+#products .configuration-tray--custom{
+  grid-template-columns:repeat(3,clamp(18px,1.38vw,25px));
+  gap:clamp(12px,1.05vw,19px);
+  color:var(--navy);
+}
+#products .configuration-tray i{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:2px solid currentColor;
+  box-sizing:border-box;
+  background:rgba(53,174,209,.38);
+}
+#products .configuration-tray--custom i{
+  border-color:var(--navy);
+  background:var(--green);
+}
+#products .configuration-choice-graphic > span{
+  font-family:var(--font-display);
+  font-size:clamp(11px,.76vw,14px);
+  line-height:1.35;
+  letter-spacing:.045em;
+  white-space:nowrap;
+  color:inherit;
+}
+#products .configuration-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px 35px;
+}
+#products .configuration-bottom > p{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:clamp(14px,.9vw,17px);
+  line-height:1.45;
+  color:var(--paper);
+  opacity:.8;
 }
 #products .configuration-link{
   display:inline-flex;
   align-items:center;
-  gap:23px;
-  margin-top:clamp(32px,4.5vh,53px);
+  gap:clamp(13px,1.5vw,25px);
   font-family:var(--font-display);
-  font-size:clamp(17px,1.18vw,21px);
+  font-size:clamp(16px,1.17vw,21px);
   line-height:1.4;
   color:var(--paper);
   text-decoration:none;
@@ -116,45 +194,6 @@
 #products .configuration-link:focus-visible span{transform:translate(5px,-4px)}
 #products .configuration-link:focus-visible,
 #growers .growers-link:focus-visible{outline:2px solid var(--blue);outline-offset:8px}
-#products .configuration-media{
-  position:relative;
-  width:100%;
-  min-height:0;
-  margin:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:stretch;
-  gap:18px;
-}
-#products .configuration-image-stage{
-  position:relative;
-  width:100%;
-  height:min(66svh,760px);
-  min-height:390px;
-  display:grid;
-  place-items:center;
-  padding:clamp(15px,2.2vw,35px);
-  box-sizing:border-box;
-  background:var(--paper);
-  overflow:hidden;
-}
-#products .configuration-image-stage img{
-  width:100%;
-  height:100%;
-  max-height:100%;
-  object-fit:contain;
-  object-position:center;
-}
-#products .configuration-media figcaption{
-  margin:0;
-  font-family:var(--font-display);
-  font-size:clamp(14px,1vw,18px);
-  line-height:1.4;
-  color:var(--paper);
-  letter-spacing:.055em;
-}
-#products #flagship{scroll-margin-top:78px}
 
 /* Three grower groups, editorial type rather than boxed cards */
 #growers.growers-section{
@@ -243,44 +282,54 @@
 #growers .growers-link:hover span,
 #growers .growers-link:focus-visible span{transform:translate(5px,-4px)}
 
-/* Keep content legible rather than clipping at short desktop heights */
+/* Short screens allow natural height instead of cutting text */
 @media(min-width:1101px) and (max-height:830px){
   #products.configuration-section{
-    padding-top:clamp(90px,12svh,110px);
-    padding-bottom:38px;
+    padding-top:clamp(88px,11svh,112px);
+    padding-bottom:28px;
   }
-  #products .configuration-title{font-size:clamp(43px,3.65vw,67px)}
-  #products .configuration-intro{margin-top:21px}
-  #products .configuration-choices{margin-top:30px}
-  #products .configuration-link{margin-top:27px}
-  #products .configuration-image-stage{height:min(64svh,620px);min-height:300px}
+  #products .configuration-shell{gap:clamp(14px,2.3svh,24px)}
+  #products .configuration-title{font-size:clamp(43px,3.45vw,63px)}
+  #products .configuration-intro{margin-top:13px}
+  #products .configuration-choice{
+    min-height:clamp(215px,27svh,250px);
+    padding:clamp(19px,2.2vw,33px);
+  }
+  #products .configuration-choice h3{font-size:clamp(29px,2.1vw,39px)}
+  #products .configuration-choice-copy > p:last-child{margin-top:10px}
   #growers.growers-section{padding-top:clamp(90px,12svh,110px);padding-bottom:40px}
   #growers .growers-title{font-size:clamp(43px,3.8vw,68px)}
   #growers .growers-audience{margin-top:clamp(40px,7svh,65px)}
   #growers .growers-link{margin-top:34px}
 }
 @media(max-width:1100px){
-  #products.configuration-section{grid-template-columns:1fr;gap:44px;min-height:0;padding:110px 30px 70px}
-  #products .configuration-copy{max-width:850px}
-  #products .configuration-title{font-size:clamp(43px,6vw,74px)}
-  #products .configuration-media{width:100%;max-width:900px}
-  #products .configuration-image-stage{height:clamp(340px,53vw,640px);min-height:0}
+  #products.configuration-section{min-height:0;padding:110px 30px 70px}
+  #products .configuration-shell{gap:30px}
+  #products .configuration-title{font-size:clamp(43px,5.5vw,67px)}
+  #products .configuration-choices{gap:17px}
+  #products .configuration-choice{padding:26px;min-height:0;align-items:flex-start;flex-direction:column}
+  #products .configuration-choice-graphic{align-self:flex-end}
+  #products .configuration-choice h3{font-size:clamp(29px,3vw,37px)}
   #growers.growers-section{min-height:0;padding:110px 30px 90px}
   #growers .growers-title{font-size:clamp(43px,6vw,74px)}
   #growers .growers-audience{gap:30px;margin-top:72px}
   #growers .growers-audience h3{font-size:clamp(27px,3vw,38px)}
 }
 @media(max-width:760px){
-  #products.configuration-section{padding:96px 20px 58px;gap:32px}
-  #products .configuration-eyebrow,#growers .growers-eyebrow{font-size:14px;margin-bottom:21px}
-  #products .configuration-title{font-size:clamp(37px,8.7vw,58px)}
-  #products .configuration-intro{font-size:19px;margin-top:22px}
-  #products .configuration-choices{grid-template-columns:1fr;gap:26px;margin-top:30px}
-  #products .configuration-choice strong{font-size:27px}
-  #products .configuration-choice p{font-size:17px;margin-top:6px;max-width:520px}
-  #products .configuration-link{font-size:17px;margin-top:28px}
-  #products .configuration-image-stage{height:clamp(255px,62vw,460px);padding:14px}
-  #products .configuration-media figcaption{font-size:13px}
+  #products.configuration-section{padding:96px 20px 60px}
+  #products .configuration-shell{gap:27px}
+  #products .configuration-eyebrow,#growers .growers-eyebrow{font-size:14px;margin-bottom:18px}
+  #products .configuration-title{font-size:clamp(36px,8.5vw,56px)}
+  #products .configuration-intro{font-size:18px;margin-top:17px}
+  #products .configuration-choices{grid-template-columns:1fr;gap:15px}
+  #products .configuration-choice{padding:23px;gap:20px}
+  #products .configuration-choice h3{font-size:clamp(28px,6.2vw,34px)}
+  #products .configuration-choice-copy > p:last-child{font-size:17px;margin-top:10px}
+  #products .configuration-choice-graphic{align-self:flex-end;gap:7px}
+  #products .configuration-tray{grid-template-columns:repeat(4,20px);gap:8px;padding:12px}
+  #products .configuration-tray--custom{grid-template-columns:repeat(3,20px);gap:13px}
+  #products .configuration-bottom > p{font-size:13px}
+  #products .configuration-link{font-size:17px}
   #growers.growers-section{padding:95px 20px 77px}
   #growers .growers-heading{grid-template-columns:1fr;gap:20px}
   #growers .growers-title{font-size:clamp(36px,8.6vw,56px)}
