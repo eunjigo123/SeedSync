@@ -151,7 +151,7 @@
   outline:2px solid var(--blue);
   outline-offset:8px;
 }
-@media(min-width:1101px) and (min-height:740px) and (prefers-reduced-motion:no-preference){
+@media(min-width:1101px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
   .pathways-hold.is-scroll-pinned{
     height:calc(100svh + clamp(320px,60svh,670px));
   }
