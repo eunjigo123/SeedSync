@@ -33,7 +33,7 @@
   replaceDepthLabels();
 
   const core = document.createElement('script');
-  core.src = 'script-core.js?v=20261025-depth20-carousel-controls';
+  core.src = 'script-core.js?v=20261130-research';
   core.async = false;
   document.body.appendChild(core);
 })();
