@@ -75,6 +75,56 @@
     window.addEventListener('scroll', schedulePinSync, { passive: true });
     window.addEventListener('resize', schedulePinSync);
 
+    /* OUR APPROACH occupies the complete viewport behind the fixed header
+       and holds once before releasing to the next section
+       Observe actual header size so there is no 70px bottom gap */
+    const responseScene = sections.find((section) => section.id === 'problem-response');
+    const responseStage = responseScene?.querySelector('.why-now-response-stage');
+    let responseFrameQueued = false;
+
+    const syncResponsePosition = () => {
+      responseFrameQueued = false;
+      if (!responseScene || !responseStage) return;
+      const rect = responseScene.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      if (rect.top < viewport && rect.bottom > -viewport) {
+        const headerNode = document.querySelector('#header');
+        const measuredHeader = Math.round(headerNode?.getBoundingClientRect().height || 70);
+        responseScene.style.setProperty('--wn-header-height', String(measuredHeader) + 'px');
+      }
+      if (!responseScene.classList.contains('is-scroll-pinned')) return;
+      const scrollBeat = Math.max(1, responseScene.offsetHeight - viewport);
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollBeat));
+      responseScene.style.setProperty('--wn-response-progress', progress.toFixed(3));
+      responseScene.classList.toggle('is-holding', rect.top <= 0 && rect.bottom > viewport);
+    };
+
+    const scheduleResponseSync = () => {
+      if (responseFrameQueued) return;
+      responseFrameQueued = true;
+      window.requestAnimationFrame(syncResponsePosition);
+    };
+
+    const syncResponseAvailability = () => {
+      if (!responseScene || !responseStage) return;
+      const enabled = canPin.matches;
+      responseScene.classList.toggle('is-scroll-pinned', enabled);
+      if (!enabled) {
+        responseScene.classList.remove('is-holding');
+        responseScene.style.removeProperty('--wn-response-progress');
+      }
+      scheduleResponseSync();
+    };
+
+    syncResponseAvailability();
+    if (typeof canPin.addEventListener === 'function') {
+      canPin.addEventListener('change', syncResponseAvailability);
+    } else if (typeof canPin.addListener === 'function') {
+      canPin.addListener(syncResponseAvailability);
+    }
+    window.addEventListener('scroll', scheduleResponseSync, { passive: true });
+    window.addEventListener('resize', scheduleResponseSync);
+
     let countStarted = false;
     const animateCount = () => {
       if (countStarted || !counter || !finalText) return;
