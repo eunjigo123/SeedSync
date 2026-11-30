@@ -129,3 +129,38 @@
     init();
   }
 })();
+
+
+/* Independent research stage holds. Only pin when content actually fits. */
+(() => {
+  const init = () => {
+    const tracks = [...document.querySelectorAll('.research-hold')];
+    const header = document.querySelector('#header');
+    const eligible = matchMedia('(min-width:1101px) and (min-height:700px) and (prefers-reduced-motion:no-preference)');
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const inset = Math.ceil(header?.getBoundingClientRect().height || 78);
+      for (const track of tracks) {
+        const scene = track.firstElementChild;
+        if (!scene) continue;
+        track.classList.remove('is-scroll-pinned');
+        track.style.setProperty('--research-header', inset + 'px');
+        if (!eligible.matches) continue;
+        const available = window.innerHeight - inset;
+        if (scene.getBoundingClientRect().height <= available + 2 && scene.scrollHeight <= available + 2) {
+          track.classList.add('is-scroll-pinned');
+        }
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    schedule();
+    window.addEventListener('resize',schedule,{passive:true});
+    window.addEventListener('load',schedule,{once:true});
+    window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+    eligible.addEventListener?.('change',schedule);
+    if (header && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
+    document.fonts?.ready.then(schedule).catch(()=>{});
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+})();
