@@ -1,204 +1,359 @@
-/* SeedSync WHY NOW | Carbon-inspired editorial typography
-   Isolated to #problem, preserving the frozen A/B/C video scenes,
-   the existing font definitions, brand palette and carousel components */
+/* WHY NOW | Two editorial sections
+   Uses the established SeedSync type variables and color palette
+   Strictly limited to #problem and #problem-response; A/B/C remain unchanged */
 
 #problem.why-now-story{
   position:relative;
+  display:flex;
+  align-items:center;
+  min-height:calc(100svh - 78px);
+  padding:clamp(52px,7.2vh,88px) var(--pad-x) clamp(32px,5vh,64px);
   background:var(--navy);
   color:var(--paper);
-  min-height:calc(100svh - 78px);
-  padding:clamp(38px,5.6vh,74px) var(--pad-x) clamp(28px,4.8vh,58px);
-  box-sizing:border-box;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
   scroll-margin-top:78px;
   overflow:hidden;
+  box-sizing:border-box;
 }
 #problem .why-now-shell{
   width:100%;
-  max-width:1520px;
+  max-width:1550px;
   margin-inline:auto;
   display:flex;
   flex-direction:column;
-  gap:clamp(33px,5vh,68px);
+  gap:clamp(42px,7.2vh,82px);
 }
 #problem .why-now-heading{
-  width:100%;
-  max-width:1420px;
+  max-width:1480px;
 }
-#problem .why-now-kicker{
-  margin:0 0 clamp(15px,2.8vh,30px);
+#problem .why-now-kicker,
+#problem-response .why-now-kicker{
+  margin:0 0 clamp(20px,3vh,30px);
   font-family:var(--font-display);
-  font-size:clamp(15px,1.12vw,19px);
-  line-height:1.35;
-  letter-spacing:.13em;
-  color:var(--paper);
+  font-size:clamp(15px,1.13vw,19px);
+  letter-spacing:.10em;
+  line-height:1.3;
 }
+#problem .why-now-kicker{color:var(--paper)}
 #problem .why-now-title{
-  max-width:1400px;
   margin:0;
   font-family:var(--font-display);
   font-weight:400;
-  font-size:clamp(44px,4.35vw,81px);
-  line-height:1.16;
-  letter-spacing:-.037em;
+  font-size:clamp(50px,4.45vw,86px);
+  line-height:1.15;
+  letter-spacing:-.038em;
+  color:var(--paper);
   word-break:keep-all;
   overflow-wrap:break-word;
-  color:var(--paper);
 }
-#problem .why-now-title .why-now-title-focus{
+#problem .why-now-title-focus{
+  display:block;
   color:var(--blue);
 }
-#problem .why-now-main{
+#problem .why-now-stat-layout{
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
   align-items:end;
-  gap:clamp(38px,6.5vw,112px);
-  width:100%;
+  gap:clamp(55px,8vw,150px);
 }
 #problem .why-now-metric{
-  min-width:0;
   display:flex;
   flex-direction:column;
   align-items:flex-start;
+  min-width:0;
 }
 #problem .why-now-metric-label,
 #problem .why-now-context-kicker{
-  font-family:var(--font-display);
-  font-size:clamp(15px,1.08vw,19px);
-  line-height:1.4;
-  letter-spacing:.085em;
-  color:var(--paper);
-}
-#problem .why-now-metric-label{
-  margin:0 0 clamp(5px,1.3vh,16px);
-}
-#problem .why-now-metric-figure{
   margin:0;
   font-family:var(--font-display);
+  font-size:clamp(14px,1.1vw,18px);
+  letter-spacing:.07em;
+  line-height:1.35;
+  color:var(--paper);
+}
+#problem .why-now-metric-figure{
+  display:block;
+  margin:clamp(7px,1.2vh,15px) 0 clamp(15px,2.5vh,27px);
+  font-family:var(--font-display);
   font-weight:400;
-  font-size:clamp(100px,12.8vw,220px);
-  line-height:.96;
+  font-size:clamp(110px,12.8vw,228px);
+  line-height:.85;
   letter-spacing:-.065em;
-  font-variant-numeric:lining-nums tabular-nums;
-  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
   color:var(--blue);
+  white-space:nowrap;
 }
 #problem .why-now-metric-explain{
-  margin:clamp(12px,1.7vh,20px) 0 0;
+  margin:0;
   font-family:var(--font-body);
-  font-size:clamp(18px,1.4vw,23px);
-  line-height:1.48;
+  font-size:clamp(18px,1.43vw,24px);
+  line-height:1.45;
   color:var(--paper);
   word-break:keep-all;
 }
 #problem .why-now-metric-period{
-  margin:4px 0 0;
+  margin:6px 0 0;
   font-family:var(--font-body);
-  font-size:clamp(16px,1.15vw,20px);
-  line-height:1.4;
+  font-size:clamp(15px,1.12vw,19px);
+  line-height:1.45;
   color:var(--paper);
 }
-#problem .why-now-context{
+#problem .why-now-risk-copy{
   min-width:0;
-  max-width:575px;
-  padding-bottom:clamp(7px,1.5vh,21px);
+  max-width:580px;
+  padding-bottom:clamp(6px,1.5vh,20px);
 }
 #problem .why-now-context-kicker{
-  margin:0 0 clamp(16px,2.5vh,29px);
+  margin-bottom:clamp(14px,2.3vh,25px);
 }
-#problem .why-now-context h3{
+#problem .why-now-risk-copy h3{
   margin:0;
   font-family:var(--font-display);
-  font-size:clamp(30px,2.8vw,52px);
-  line-height:1.26;
-  letter-spacing:-.024em;
-  word-break:keep-all;
-  color:var(--paper);
-}
-#problem .why-now-context > p:last-child{
-  margin:clamp(16px,2.4vh,29px) 0 0;
-  font-family:var(--font-body);
-  font-size:clamp(19px,1.42vw,24px);
-  line-height:1.63;
+  font-weight:400;
+  font-size:clamp(32px,2.75vw,49px);
+  line-height:1.27;
+  letter-spacing:-.025em;
   color:var(--paper);
   word-break:keep-all;
-}
-#problem .why-now-conclusion{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:clamp(8px,1.3vh,17px);
-  min-width:0;
-}
-#problem .why-now-conclusion strong{
-  font-family:var(--font-display);
-  font-size:clamp(25px,2.3vw,39px);
-  line-height:1.32;
-  letter-spacing:-.02em;
-  word-break:keep-all;
-  color:var(--paper);
+  overflow-wrap:break-word;
 }
 #problem .why-now-source{
   margin:0;
-  max-width:1340px;
   font-family:var(--font-body);
-  font-size:clamp(14px,.93vw,16px);
-  line-height:1.45;
+  font-size:clamp(13px,.83vw,15px);
+  line-height:1.5;
   color:var(--paper);
-  opacity:.84;
+  opacity:.78;
   word-break:keep-all;
 }
-@media(max-width:1150px){
-  #problem .why-now-shell{gap:clamp(30px,4vh,48px)}
-  #problem .why-now-title{font-size:clamp(42px,5vw,65px)}
-  #problem .why-now-main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px}
-  #problem .why-now-metric-figure{font-size:clamp(78px,10vw,145px)}
-  #problem .why-now-context h3{font-size:clamp(29px,3.2vw,42px)}
+
+/* 02 | Full-height crop photograph and independent editorial copy */
+#problem-response.why-now-response{
+  display:grid;
+  grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);
+  min-height:calc(100svh - 78px);
+  background:var(--paper);
+  color:var(--navy);
+  scroll-margin-top:78px;
+  overflow:hidden;
 }
-@media(max-height:800px) and (min-width:901px){
-  #problem.why-now-story{padding-block:clamp(24px,3.5vh,43px)}
-  #problem .why-now-shell{gap:clamp(19px,3.2vh,32px)}
-  #problem .why-now-kicker{margin-bottom:12px}
-  #problem .why-now-title{font-size:clamp(40px,3.8vw,71px);line-height:1.13}
-  #problem .why-now-metric-figure{font-size:clamp(94px,11vw,176px)}
-  #problem .why-now-metric-label{margin-bottom:6px}
-  #problem .why-now-metric-explain{margin-top:8px}
-  #problem .why-now-context-kicker{margin-bottom:10px}
-  #problem .why-now-context h3{font-size:clamp(29px,2.55vw,45px)}
-  #problem .why-now-context > p:last-child{margin-top:12px;font-size:clamp(18px,1.3vw,22px)}
-  #problem .why-now-conclusion strong{font-size:clamp(24px,2vw,35px)}
+#problem-response .why-now-response-media{
+  position:relative;
+  min-height:calc(100svh - 78px);
+  margin:0;
+  overflow:hidden;
+  background:rgba(21,50,74,.07);
+  isolation:isolate;
+}
+#problem-response .why-now-response-media::after{
+  content:"";
+  position:absolute;
+  inset:54% 0 0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(to bottom,rgba(21,50,74,0),rgba(21,50,74,.49));
+}
+#problem-response .why-now-response-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:inherit;
+  object-fit:cover;
+  object-position:center center;
+  transition:transform 1.25s cubic-bezier(.22,.7,.2,1);
+  transform:scale(1.065);
+}
+#problem-response.is-entered .why-now-response-media img{
+  transform:scale(1);
+}
+#problem-response .why-now-response-media figcaption{
+  position:absolute;
+  bottom:clamp(26px,4.5vh,49px);
+  left:clamp(26px,4vw,72px);
+  right:26px;
+  z-index:2;
+  font-family:var(--font-display);
+  font-size:clamp(14px,1.05vw,18px);
+  letter-spacing:.08em;
+  color:var(--paper);
+  line-height:1.3;
+}
+#problem-response .why-now-response-body{
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding:clamp(55px,7.2vh,105px) clamp(33px,5vw,92px);
+  box-sizing:border-box;
+}
+#problem-response .why-now-response-copy{
+  width:100%;
+  max-width:780px;
+}
+#problem-response .why-now-kicker{
+  color:var(--navy);
+  margin-bottom:clamp(24px,3.4vh,40px);
+}
+#problem-response .why-now-response-copy h2{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(42px,3.55vw,70px);
+  line-height:1.2;
+  letter-spacing:-.036em;
+  color:var(--navy);
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+#problem-response .why-now-response-copy h2 span{
+  display:block;
+  color:var(--green);
+}
+#problem-response .why-now-response-description{
+  margin:clamp(23px,4vh,42px) 0 0;
+  font-family:var(--font-body);
+  font-size:clamp(19px,1.4vw,24px);
+  line-height:1.7;
+  color:var(--navy);
+  word-break:keep-all;
+}
+#problem-response .why-now-response-specs{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(22px,2.8vw,47px);
+  margin-top:clamp(32px,6vh,67px);
+}
+#problem-response .why-now-response-specs div{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+#problem-response .why-now-response-specs span{
+  font-family:var(--font-display);
+  font-size:clamp(13px,1vw,17px);
+  line-height:1.45;
+  letter-spacing:.035em;
+  color:var(--navy);
+}
+#problem-response .why-now-response-specs strong{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(20px,1.6vw,27px);
+  line-height:1.36;
+  color:var(--navy);
+  word-break:keep-all;
+}
+#problem-response .why-now-response-link{
+  display:inline-flex;
+  align-items:center;
+  gap:clamp(20px,2vw,35px);
+  margin-top:clamp(38px,7vh,75px);
+  font-family:var(--font-display);
+  font-size:clamp(17px,1.25vw,21px);
+  line-height:1.35;
+  color:var(--navy);
+  text-decoration:none;
+}
+#problem-response .why-now-response-link span{
+  display:inline-block;
+  transition:transform .3s ease;
+}
+#problem-response .why-now-response-link:hover span,
+#problem-response .why-now-response-link:focus-visible span{
+  transform:translate(5px,-5px);
+}
+#problem-response .why-now-response-link:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:9px;
+}
+
+/* Optional reveal: content stays visible when JS or observers are unavailable */
+@media(prefers-reduced-motion:no-preference){
+  #problem.is-enhanced [data-wn-reveal],
+  #problem-response.is-enhanced [data-wn-reveal]{
+    opacity:0;
+    transform:translate3d(0,22px,0);
+    transition:
+      opacity .82s cubic-bezier(.22,.7,.2,1),
+      transform .82s cubic-bezier(.22,.7,.2,1);
+    transition-delay:var(--wn-delay,0ms);
+  }
+  #problem.is-enhanced.is-entered [data-wn-reveal],
+  #problem-response.is-enhanced.is-entered [data-wn-reveal]{
+    opacity:1;
+    transform:translate3d(0,0,0);
+  }
+}
+
+/* Shorter desktop viewports: preserve the complete message without crowding */
+@media(min-width:901px) and (max-height:820px){
+  #problem.why-now-story{padding-block:clamp(30px,5vh,56px)}
+  #problem .why-now-shell{gap:clamp(23px,4.5vh,45px)}
+  #problem .why-now-kicker{margin-bottom:14px}
+  #problem .why-now-title{font-size:clamp(47px,4vw,72px)}
+  #problem .why-now-metric-figure{font-size:clamp(108px,11.3vw,198px);margin-bottom:15px}
+  #problem .why-now-risk-copy h3{font-size:clamp(30px,2.6vw,44px)}
+  #problem-response .why-now-response-body{padding-block:40px}
+  #problem-response .why-now-response-copy h2{font-size:clamp(39px,3.25vw,61px)}
+  #problem-response .why-now-response-description{margin-top:25px}
+  #problem-response .why-now-response-specs{margin-top:32px}
+  #problem-response .why-now-response-link{margin-top:36px}
+}
+@media(max-width:1100px){
+  #problem .why-now-title{font-size:clamp(42px,5.1vw,62px)}
+  #problem .why-now-stat-layout{gap:30px;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+  #problem .why-now-metric-figure{font-size:clamp(100px,12vw,150px)}
+  #problem .why-now-risk-copy h3{font-size:clamp(30px,3.1vw,42px)}
+  #problem-response .why-now-response-copy h2{font-size:clamp(37px,3.8vw,53px)}
+  #problem-response .why-now-response-body{padding-inline:34px}
+  #problem-response .why-now-response-specs{gap:19px}
 }
 @media(max-width:900px){
   #problem.why-now-story{
     min-height:calc(100svh - 78px);
-    padding:60px 24px 45px;
+    padding:clamp(48px,8vh,88px) 28px 38px;
     overflow:visible;
   }
-  #problem .why-now-shell{gap:35px}
-  #problem .why-now-title{font-size:clamp(40px,6vw,59px)}
-  #problem .why-now-main{grid-template-columns:1fr;gap:28px}
-  #problem .why-now-metric-figure{font-size:clamp(92px,17vw,165px)}
-  #problem .why-now-context{max-width:750px;padding-bottom:0}
-  #problem .why-now-context h3{font-size:clamp(32px,5vw,47px)}
+  #problem .why-now-shell{gap:clamp(42px,6vh,65px)}
+  #problem .why-now-title{font-size:clamp(39px,6vw,60px)}
+  #problem .why-now-stat-layout{grid-template-columns:1fr;gap:36px}
+  #problem .why-now-metric-figure{font-size:clamp(98px,19vw,171px)}
+  #problem .why-now-risk-copy{max-width:660px;padding-bottom:0}
+  #problem .why-now-risk-copy h3{font-size:clamp(30px,5vw,43px)}
+  #problem-response.why-now-response{grid-template-columns:1fr;min-height:0;overflow:visible}
+  #problem-response .why-now-response-media{min-height:0;height:clamp(320px,54vw,580px)}
+  #problem-response .why-now-response-media img{height:100%;min-height:0}
+  #problem-response .why-now-response-body{padding:clamp(55px,7vh,85px) 28px 70px}
+  #problem-response .why-now-response-copy{max-width:750px}
+  #problem-response .why-now-response-copy h2{font-size:clamp(42px,6.4vw,65px)}
 }
 @media(max-width:760px){
-  #problem.why-now-story{
-    min-height:calc(100svh - 68px);
-    scroll-margin-top:68px;
-    padding:clamp(44px,8vh,78px) 20px 39px;
-  }
-  #problem .why-now-shell{gap:31px}
-  #problem .why-now-kicker{font-size:15px;letter-spacing:.085em;margin-bottom:18px}
-  #problem .why-now-title{font-size:clamp(37px,8.4vw,58px);line-height:1.2}
-  #problem .why-now-metric-label{font-size:15px}
-  #problem .why-now-metric-figure{font-size:clamp(60px,16vw,108px)}
-  #problem .why-now-metric-explain{font-size:19px}
-  #problem .why-now-metric-period{font-size:17px}
-  #problem .why-now-context-kicker{font-size:15px;margin-bottom:12px}
-  #problem .why-now-context h3{font-size:clamp(30px,7vw,45px)}
-  #problem .why-now-context > p:last-child{font-size:19px}
-  #problem .why-now-conclusion strong{font-size:clamp(24px,5.5vw,34px)}
-  #problem .why-now-source{font-size:14px;line-height:1.5}
+  #problem.why-now-story{min-height:calc(100svh - 68px);padding:48px 20px 32px;scroll-margin-top:68px}
+  #problem .why-now-shell{gap:39px}
+  #problem .why-now-kicker,
+  #problem-response .why-now-kicker{font-size:15px;letter-spacing:.075em}
+  #problem .why-now-title{font-size:clamp(36px,8.2vw,57px);line-height:1.2}
+  #problem .why-now-metric-figure{font-size:clamp(68px,18vw,124px)}
+  #problem .why-now-metric-label{font-size:14px}
+  #problem .why-now-metric-explain{font-size:18px}
+  #problem .why-now-metric-period{font-size:16px}
+  #problem .why-now-risk-copy h3{font-size:clamp(29px,6.7vw,42px)}
+  #problem .why-now-context-kicker{font-size:14px}
+  #problem .why-now-source{font-size:12px;line-height:1.65}
+  #problem-response.why-now-response{scroll-margin-top:68px}
+  #problem-response .why-now-response-media{height:clamp(260px,62vw,470px)}
+  #problem-response .why-now-response-media figcaption{font-size:12px;left:20px;bottom:19px}
+  #problem-response .why-now-response-body{padding:55px 20px 66px}
+  #problem-response .why-now-response-copy h2{font-size:clamp(37px,8.4vw,56px)}
+  #problem-response .why-now-response-description{font-size:19px;line-height:1.68}
+  #problem-response .why-now-response-specs{gap:24px;margin-top:38px}
+  #problem-response .why-now-response-specs span{font-size:12px}
+  #problem-response .why-now-response-specs strong{font-size:19px}
+  #problem-response .why-now-response-link{font-size:18px;margin-top:45px}
+}
+@media(max-width:430px){
+  #problem-response .why-now-response-specs{grid-template-columns:1fr;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  #problem-response .why-now-response-media img,
+  #problem-response .why-now-response-link span{transition:none;transform:none}
 }
