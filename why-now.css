@@ -148,74 +148,72 @@
 /* 02 | Full-height crop photograph and independent editorial copy */
 #problem-response.why-now-response{
   display:grid;
-  grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);
-  min-height:100svh;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-rows:minmax(0,1fr);
+  height:calc(100svh - 70px);
+  min-height:0;
   background:var(--paper);
   color:var(--navy);
-  scroll-margin-top:78px;
+  scroll-margin-top:70px;
   overflow:hidden;
 }
 #problem-response .why-now-response-media{
   position:relative;
-  min-height:100svh;
+  display:grid;
+  place-items:center;
+  height:100%;
+  min-height:0;
   margin:0;
+  padding:clamp(20px,3vh,38px) clamp(22px,3vw,52px) clamp(48px,7vh,76px);
   overflow:hidden;
-  background:rgba(21,50,74,.07);
+  background:var(--paper);
   isolation:isolate;
 }
 #problem-response .why-now-response-media::after{
-  content:"";
-  position:absolute;
-  inset:54% 0 0;
-  z-index:1;
-  pointer-events:none;
-  background:linear-gradient(to bottom,rgba(21,50,74,0),rgba(21,50,74,.49));
+  content:none;
 }
 #problem-response .why-now-response-media img{
   display:block;
   width:100%;
   height:100%;
-  min-height:inherit;
-  object-fit:cover;
-  object-position:center center;
-  transition:transform 1.25s cubic-bezier(.22,.7,.2,1);
-  transform:scale(1.065);
-}
-#problem-response.is-entered .why-now-response-media img{
-  transform:scale(1);
+  min-height:0;
+  object-fit:contain;
+  object-position:center;
+  transform:none;
+  transition:none;
 }
 #problem-response .why-now-response-media figcaption{
   position:absolute;
-  bottom:clamp(26px,4.5vh,49px);
-  left:clamp(26px,4vw,72px);
-  right:26px;
+  bottom:clamp(15px,2.5vh,28px);
+  left:clamp(22px,3vw,52px);
+  right:22px;
   z-index:2;
   font-family:var(--font-display);
-  font-size:clamp(14px,1.05vw,18px);
+  font-size:clamp(14px,1.02vw,17px);
   letter-spacing:.08em;
-  color:var(--paper);
+  color:var(--navy);
   line-height:1.3;
 }
 #problem-response .why-now-response-body{
   display:flex;
   align-items:center;
   min-width:0;
-  padding:clamp(55px,7.2vh,105px) clamp(33px,5vw,92px);
+  padding:clamp(30px,4.7vh,66px) clamp(28px,3.8vw,68px);
   box-sizing:border-box;
 }
 #problem-response .why-now-response-copy{
   width:100%;
-  max-width:780px;
+  max-width:710px;
 }
 #problem-response .why-now-kicker{
   color:var(--navy);
-  margin-bottom:clamp(24px,3.4vh,40px);
+  margin-bottom:clamp(18px,2.7vh,30px);
 }
 #problem-response .why-now-response-copy h2{
   margin:0;
   font-family:var(--font-display);
   font-weight:400;
-  font-size:clamp(42px,3.55vw,70px);
+  font-size:clamp(36px,2.92vw,58px);
   line-height:1.2;
   letter-spacing:-.036em;
   color:var(--navy);
@@ -227,9 +225,9 @@
   color:var(--green);
 }
 #problem-response .why-now-response-description{
-  margin:clamp(23px,4vh,42px) 0 0;
+  margin:clamp(17px,2.9vh,31px) 0 0;
   font-family:var(--font-body);
-  font-size:clamp(19px,1.4vw,24px);
+  font-size:clamp(18px,1.18vw,21px);
   line-height:1.7;
   color:var(--navy);
   word-break:keep-all;
@@ -237,8 +235,8 @@
 #problem-response .why-now-response-specs{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(22px,2.8vw,47px);
-  margin-top:clamp(32px,6vh,67px);
+  gap:clamp(18px,2vw,36px);
+  margin-top:clamp(22px,3.7vh,41px);
 }
 #problem-response .why-now-response-specs div{
   min-width:0;
@@ -256,7 +254,7 @@
 #problem-response .why-now-response-specs strong{
   font-family:var(--font-display);
   font-weight:400;
-  font-size:clamp(20px,1.6vw,27px);
+  font-size:clamp(19px,1.3vw,24px);
   line-height:1.36;
   color:var(--navy);
   word-break:keep-all;
@@ -265,7 +263,7 @@
   display:inline-flex;
   align-items:center;
   gap:clamp(20px,2vw,35px);
-  margin-top:clamp(38px,7vh,75px);
+  margin-top:clamp(25px,4.5vh,50px);
   font-family:var(--font-display);
   font-size:clamp(17px,1.25vw,21px);
   line-height:1.35;
@@ -315,17 +313,17 @@
   #problem .why-now-metric-figure{font-size:clamp(108px,11.3vw,198px);margin-bottom:15px}
   #problem .why-now-risk-copy h3{font-size:clamp(30px,2.6vw,44px)}
   #problem-response .why-now-response-body{padding-block:40px}
-  #problem-response .why-now-response-copy h2{font-size:clamp(39px,3.25vw,61px)}
-  #problem-response .why-now-response-description{margin-top:25px}
-  #problem-response .why-now-response-specs{margin-top:32px}
-  #problem-response .why-now-response-link{margin-top:36px}
+  #problem-response .why-now-response-copy h2{font-size:clamp(35px,2.78vw,52px)}
+  #problem-response .why-now-response-description{margin-top:20px}
+  #problem-response .why-now-response-specs{margin-top:26px}
+  #problem-response .why-now-response-link{margin-top:29px}
 }
 @media(max-width:1100px){
   #problem .why-now-title{font-size:clamp(42px,5.1vw,62px)}
   #problem .why-now-stat-layout{gap:30px;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
   #problem .why-now-metric-figure{font-size:clamp(100px,12vw,150px)}
   #problem .why-now-risk-copy h3{font-size:clamp(30px,3.1vw,42px)}
-  #problem-response .why-now-response-copy h2{font-size:clamp(37px,3.8vw,53px)}
+  #problem-response .why-now-response-copy h2{font-size:clamp(34px,3.45vw,49px)}
   #problem-response .why-now-response-body{padding-inline:34px}
   #problem-response .why-now-response-specs{gap:19px}
 }
@@ -345,8 +343,18 @@
   #problem .why-now-metric-figure{font-size:clamp(98px,19vw,171px)}
   #problem .why-now-risk-copy{max-width:660px;padding-bottom:0}
   #problem .why-now-risk-copy h3{font-size:clamp(30px,5vw,43px)}
-  #problem-response.why-now-response{grid-template-columns:1fr;min-height:0;overflow:visible}
-  #problem-response .why-now-response-media{min-height:0;height:clamp(320px,54vw,580px)}
+  #problem-response.why-now-response{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+    height:auto;
+    min-height:0;
+    overflow:visible;
+  }
+  #problem-response .why-now-response-media{
+    min-height:0;
+    height:clamp(285px,42vw,440px);
+    padding:22px 26px 48px;
+  }
   #problem-response .why-now-response-media img{height:100%;min-height:0}
   #problem-response .why-now-response-body{padding:clamp(55px,7vh,85px) 28px 70px}
   #problem-response .why-now-response-copy{max-width:750px}
@@ -370,10 +378,17 @@
   #problem .why-now-context-kicker{font-size:14px}
   #problem .why-now-source{font-size:12px;line-height:1.65}
   #problem-response.why-now-response{scroll-margin-top:68px}
-  #problem-response .why-now-response-media{height:clamp(260px,62vw,470px)}
-  #problem-response .why-now-response-media figcaption{font-size:12px;left:20px;bottom:19px}
+  #problem-response .why-now-response-media{
+    height:clamp(225px,49vw,345px);
+    padding:14px 20px 38px;
+  }
+  #problem-response .why-now-response-media figcaption{
+    font-size:12px;
+    left:20px;
+    bottom:14px;
+  }
   #problem-response .why-now-response-body{padding:55px 20px 66px}
-  #problem-response .why-now-response-copy h2{font-size:clamp(37px,8.4vw,56px)}
+  #problem-response .why-now-response-copy h2{font-size:clamp(35px,7.6vw,50px)}
   #problem-response .why-now-response-description{font-size:19px;line-height:1.68}
   #problem-response .why-now-response-specs{gap:24px;margin-top:38px}
   #problem-response .why-now-response-specs span{font-size:12px}
@@ -392,4 +407,21 @@
 @media(max-width:900px), (max-height:699px){
   #problem.is-scroll-pinned{height:auto;overflow:visible}
   #problem.is-scroll-pinned > .why-now-shell{position:relative;top:auto;height:auto}
+}
+
+/* Smaller landscape windows use content height rather than clipping the copy */
+@media(min-width:901px) and (max-height:600px){
+  #problem-response.why-now-response{
+    height:auto;
+    min-height:calc(100svh - 70px);
+    grid-template-rows:auto;
+    overflow:visible;
+  }
+  #problem-response .why-now-response-media{
+    height:auto;
+    min-height:510px;
+  }
+  #problem-response .why-now-response-body{
+    padding-block:32px;
+  }
 }
