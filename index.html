@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="video-enhancements.css">
   <link rel="stylesheet" href="showcase-scenes.css">
-  <link rel="stylesheet" href="carousel-showcase.css">
+  <link rel="stylesheet" href="carousel-showcase.css?v=20261130-research">
   <link rel="stylesheet" href="why-now.css">
 <link rel="stylesheet" href="product-audience.css">
 <link rel="stylesheet" href="section-scroll-hold.css">
@@ -319,37 +319,39 @@
     </section>
   </div>
 
-  <section class="premium-feature" id="premium-feature" data-section="crop-data" aria-labelledby="premium-feature-title">
+  <section class="premium-feature crop-research-intro" id="premium-feature" data-section="crop-data" aria-labelledby="premium-feature-title">
     <div class="premium-feature-shell">
       <div class="premium-feature-copy reveal">
-        <p class="section-kicker">02 / PREMIUM SEEDLINGS</p>
-        <h2 id="premium-feature-title">좋은 수확의 시작,<br><span>좋은 묘부터.</span></h2>
-        <p>발아와 초기 생육 관리가 까다로운 작물은 묘부터 준비합니다. 인삼·비트·아스파라거스·더덕 등 다양한 작물의 육묘 데이터를 연구하고 있습니다.</p>
-        <a class="premium-feature-link" href="premium-seedlings.html">프리미엄 묘 자세히 보기 <span aria-hidden="true">↗</span></a>
+        <p class="section-kicker">02 / PREMIUM SEEDLINGS · CROP RESEARCH</p>
+        <h2 id="premium-feature-title">작물마다 다른<br><span>육묘 환경.</span></h2>
+        <p>발아와 초기 생육에 필요한 환경은 작물마다 다릅니다. SeedSync는 인삼, 비트, 아스파라거스 등 프리미엄 묘 연구 대상 작물의 환경 데이터를 정리하고 검증하고 있습니다.</p>
+        <a class="premium-feature-link" href="#crop-data">작물별 육묘 환경 살펴보기 <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="premium-feature-visual">
-        <div class="photo-slot photo-slot--premium" data-photo-slot="premium-seedlings" role="img" aria-label="향후 프리미엄 묘 사진을 넣을 영역">
-          <div class="photo-slot-top"><span>PHOTO / 05</span><span>PREMIUM SEEDLINGS</span></div>
-          <div class="photo-slot-center"><span class="photo-slot-cross" aria-hidden="true">+</span><strong>프리미엄 묘 사진</strong><span>IMAGE PLACEHOLDER</span></div>
-          <div class="photo-slot-bottom"><span>GROWTH BEGINS HERE</span><span>TO BE UPLOADED ↗</span></div>
+      <div class="crop-research-panel">
+        <div class="crop-research-panel-head"><span>SEEDOPTIMA LAB / RESEARCH DATA</span><h3>육묘 환경을 구성하는<br>네 가지 요소</h3></div>
+        <div class="crop-research-grid">
+          <article><span>01 / TEMPERATURE</span><strong>온도</strong><p>발아 및 초기 생육 온도 범위</p></article>
+          <article><span>02 / HUMIDITY</span><strong>습도</strong><p>작물별 생육 환경 습도</p></article>
+          <article><span>03 / CO₂</span><strong>이산화탄소</strong><p>생육 환경의 CO₂ 농도</p></article>
+          <article><span>04 / LIGHT</span><strong>광 환경</strong><p>양광·산광·차광 조건</p></article>
         </div>
-        <div class="premium-feature-note"><span>GROWTH / RESEARCH / SEEDLINGS</span><p>아래 작물 캐러셀에서 다양한 품목과 생육환경 정보를 확인할 수 있습니다.</p></div>
+        <p class="crop-research-caption">아래 카드에서 작물을 선택하면 해당 작물의 연구 데이터를 확인할 수 있습니다. 현재 연구·검증 단계입니다.</p>
       </div>
     </div>
   </section>
 
   <section id="crop-data" class="crop-section seedling crop-data-section" data-carousel data-crop-data data-section="crop-data">
     <div class="crop-head reveal">
-      <div class="crop-head-title"><p class="section-kicker">CROP INTELLIGENCE</p><h2 class="crop-title">작물별 환경을 <span class="crop-title-emphasis">이해하다.</span></h2></div>
+      <div class="crop-head-title"><p class="section-kicker">CROP INTELLIGENCE</p><h2 class="crop-title">프리미엄 묘 <span class="crop-title-emphasis">연구 작물.</span></h2></div>
       <div class="crop-summary" aria-label="작물별 연구 데이터 개요">
-        <div class="crop-summary-metric"><strong>9</strong><span>데이터 정리 작물군</span></div>
+        <div class="crop-summary-metric"><strong>7</strong><span>소개 작물</span></div>
         <div class="crop-summary-metric"><strong>4</strong><span>환경 관리 요소</span></div>
         <div class="crop-summary-metric"><strong>20cm+</strong><span>토양 깊이 설계 기준</span></div>
       </div>
     </div>
 
-    <div class="crop-data-panel reveal" id="cropDataPanel">
-      <div><span class="meta">CURRENT CROP</span><h3 id="cropDataName">인삼</h3></div>
+    <div class="crop-data-panel reveal" id="cropDataPanel" aria-live="polite">
+      <div><span class="meta">SELECTED CROP / 선택 작물</span><h3 id="cropDataName">인삼</h3></div>
       <dl>
         <div><dt>온도</dt><dd id="cropTemp">17~22℃</dd></div>
         <div><dt>습도</dt><dd id="cropHumidity">60~80%</dd></div>
@@ -368,7 +370,7 @@
       <button class="crop-card" type="button" data-product="스테비아 묘" data-crop="스테비아" data-category="묘 구매" data-image="stevia.png" data-temp="20~25℃" data-humidity="60~70%" data-co2="1,500~2,500 ppm" data-light="양광"><img src="stevia.png" alt="스테비아" loading="lazy"><span class="meta">07 / stevia</span><h4>스테비아</h4></button>
     </div>
     <div class="carousel-footer"><div class="carousel-progress"><div class="carousel-progress-fill"></div></div><span class="carousel-count">01 / 07</span></div>
-    <div class="section-actions"><a class="text-link" href="premium-seedlings.html">전체 작물 데이터 보기 →</a><a class="text-link" href="contact.html?type=seedling">내 작물 적용 문의 →</a></div>
+    <div class="section-actions"><a class="text-link" href="premium-seedlings.html">프리미엄 묘 자세히 보기 →</a><a class="text-link" href="contact.html?type=seedling">내 작물 적용 문의 →</a></div>
   </section>
 
   <section class="crop-section equipment" data-carousel>
@@ -626,7 +628,7 @@
   <p class="footer-message">작물의 가능성이 환경 때문에 흔들리지 않도록.</p>
   <p class="footer-copy">© 2026 SeedSync</p>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=20261130-research"></script>
 <script src="why-now.js" defer></script>
 <script src="video-playback.js"></script>
 <script src="showcase-scenes.js" defer></script>
