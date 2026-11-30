@@ -43,9 +43,27 @@
         for (const track of tracks) {
           const scene = track.firstElementChild;
           if (!scene) continue;
-          // Never pin a panel whose contents would be cut off
-          if (scene.scrollHeight <= availableHeight + 2) {
-            track.classList.add('is-scroll-pinned');
+
+          if (track.dataset.scrollHold === 'configuration') {
+            // The section's scrollHeight can exceed 100svh because of flex
+            // centering and margins even when its actual content fits
+            // Measure the content box plus the section's real padding instead
+            const content = scene.querySelector('.configuration-shell');
+            const styles = window.getComputedStyle(scene);
+            const paddingTop = parseFloat(styles.paddingTop) || 0;
+            const paddingBottom = parseFloat(styles.paddingBottom) || 0;
+            const contentHeight = content?.getBoundingClientRect().height || 0;
+            const requiredHeight = contentHeight + paddingTop + paddingBottom;
+
+            // Keep the no-clipping guarantee for compact laptop windows
+            if (content && requiredHeight <= availableHeight + 2) {
+              track.classList.add('is-scroll-pinned');
+            }
+          } else {
+            // Keep the existing B-video eligibility logic unchanged
+            if (scene.scrollHeight <= availableHeight + 2) {
+              track.classList.add('is-scroll-pinned');
+            }
           }
         }
       }
