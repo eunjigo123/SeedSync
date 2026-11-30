@@ -17,11 +17,11 @@ button{cursor:pointer}
 img{display:block;max-width:100%}
 svg{display:block}
 ::selection{background:var(--blue);color:var(--navy)}
-.site-header a,.menu-button,.button,.text-link,.carousel-count,.section-kicker,.eyebrow,.meta,.problem-label,.problem-number,.support-step small,.dialog-kicker,.target-badge,.story-controls,.footer-message{font-family:var(--font-display)}
+.site-header a,.menu-button,.button,.text-link,.carousel-count,.section-kicker,.eyebrow,.meta,.support-step small,.dialog-kicker,.target-badge,.story-controls,.footer-message{font-family:var(--font-display)}
 .site-header a,.menu-button{font-size:18px;line-height:1.4}
 .button,.text-link{font-size:18px;line-height:1.45}
 .section-kicker,.eyebrow{font-size:17px;line-height:1.5;letter-spacing:.055em}
-.meta,.carousel-count,.problem-label,.problem-number,.target-badge{font-size:22px;line-height:1.45}
+.meta,.carousel-count,.target-badge{font-size:22px;line-height:1.45}
 p,.body-copy{font-size:21px;line-height:1.78;letter-spacing:0}
 h1,h2,h3,h4,p{word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,h4{margin:0}
@@ -88,27 +88,6 @@ h1,h2,h3,h4{margin:0}
 .machine-svg .thin{stroke-width:3}.machine-svg .plant{fill:var(--blue)}.machine-svg .node{fill:var(--navy);stroke:var(--blue);stroke-width:5}.machine-svg text{fill:var(--blue);font-family:var(--font-display);font-size:24px}
 .hero-bottomline{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--paper);font-family:var(--font-display);font-size:17px;letter-spacing:.04em}
 .scroll-cue{font-size:17px}
-
-/* Problem scrollytelling */
-.problem-story{background:var(--paper)}
-.problem-intro{min-height:85vh;display:flex;flex-direction:column;justify-content:center;max-width:1320px}
-.problem-intro p:last-child{max-width:840px;margin:28px 0 0;color:var(--navy)}
-.problem-scroll{position:relative;min-height:360vh}
-.problem-sticky{position:sticky;top:0;min-height:100vh;padding:110px var(--pad-x) 60px;display:grid;grid-template-columns:minmax(360px,.9fr) 1.1fr;gap:7vw;align-items:center;background:var(--paper);overflow:hidden}
-.problem-visual{min-height:560px;display:grid;place-items:center}
-.problem-visual svg{width:min(100%,560px);height:auto}
-.problem-icon{opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s ease;fill:none;stroke:var(--green);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-.problem-icon.active{opacity:1;transform:scale(1)}
-.problem-copy{max-width:720px}
-.problem-number,.problem-label{display:block;color:var(--navy)}
-.problem-label{margin:8px 0 24px}
-.problem-copy h3{font-family:var(--font-display);font-size:clamp(46px,5vw,80px);line-height:1.08;color:var(--green)}
-.problem-copy p{margin:26px 0 20px;color:var(--navy)}
-.problem-copy strong{font-size:24px;line-height:1.5}
-.problem-steps{position:absolute;inset:0;pointer-events:none}
-.problem-step{height:90vh}.problem-step.final{height:70vh}
-.problem-message{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.problem-message p{max-width:760px;margin:28px 0 0}
 
 /* Products */
 .products{background:var(--paper)}
@@ -199,7 +178,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
 @media(max-width:1100px){
   .desktop-nav{display:none}.menu-button{display:block}.site-header{grid-template-columns:auto 1fr auto}.header-actions{justify-self:end}.contact-link{display:none}
   .hero{grid-template-columns:1fr;padding-top:104px}.hero-product{min-height:560px}.hero-bottomline{margin-top:20px}
-  .section-head{grid-template-columns:1fr;gap:24px}.problem-sticky{grid-template-columns:1fr}.problem-visual{min-height:360px}.problem-copy{padding-bottom:60px}
+  .section-head{grid-template-columns:1fr;gap:24px}
   .product-split,.product-split[data-active]{grid-template-columns:1fr}.farm-tech-layout,.how-layout{grid-template-columns:1fr}.farm-tech-stage,.how-stage{position:relative;top:auto;min-height:auto;padding-bottom:20px}.farm-tech-heading,.how-heading{position:relative;top:auto;margin-bottom:20px}.farm-tech-steps,.how-steps{padding:0}.farm-tech-step,.how-steps article{min-height:auto;padding:60px 0;border-top:var(--line) solid var(--navy)}
   .value-layout,.rental-layout{grid-template-columns:1fr}.value-stage,.rental-stage{position:relative;top:auto;min-height:auto;padding-bottom:40px}.value-scroll,.rental-steps{padding:0}.value-step,.rental-steps article{min-height:auto;padding:40px 0}
   .crop-head{align-items:flex-start}.crop-data-panel{grid-template-columns:1fr}.crop-data-panel dl{grid-template-columns:repeat(2,1fr)}
@@ -210,9 +189,8 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
 
 @media(max-width:760px){
   html{scroll-padding-top:70px}.site-header{height:68px;padding:0 20px}.site-header.scrolled{height:64px}.brand{font-size:20px!important}.mobile-nav{top:64px}
-  p,.body-copy{font-size:19px;line-height:1.72}.meta,.carousel-count,.problem-label,.problem-number,.target-badge{font-size:20px}.section-title{font-size:42px;line-height:1.14}.card-title{font-size:36px}.section{padding:78px 20px}
+  p,.body-copy{font-size:19px;line-height:1.72}.meta,.carousel-count,.target-badge{font-size:20px}.section-title{font-size:42px;line-height:1.14}.card-title{font-size:36px}.section{padding:78px 20px}
   .hero{padding:94px 20px 28px;min-height:auto}.hero h1{font-size:48px;line-height:1.12}.hero-product{min-height:420px}.hero-bottomline{display:grid;gap:12px;font-size:15px}
-  .problem-intro{min-height:70vh}.problem-scroll{min-height:320vh}.problem-sticky{padding:90px 20px 40px}.problem-visual{min-height:300px}.problem-copy h3{font-size:42px}.problem-message{min-height:70vh}
   .products{padding:78px 20px}.product-split{gap:64px}.hotspot{width:42px;height:42px;font-size:15px}.hotspot-panel{right:12px;bottom:12px;min-width:190px;padding:12px}.product-copy{grid-template-columns:1fr auto}
   .farm-tech-layout,.how-layout{padding:0 20px}.farm-machine-wrap{min-height:480px;padding-top:30px}.farm-tech-step h3,.how-steps h3{font-size:38px}.how-machine{margin-top:20px}.process-legend{font-size:13px;gap:5px}
   .value-story,.rental-story{padding:0 20px}.value-stage,.rental-stage{padding:80px 0 34px}.value-display strong{font-size:82px}.value-display h3,.rental-display h3{font-size:30px}.value-step-card h3{font-size:30px}.value-tabs{gap:10px}.value-tab{font-size:15px}.rental-display strong{font-size:68px}.ownership-line{font-size:12px;gap:6px}
@@ -226,7 +204,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
   .site-footer{grid-template-columns:1fr 1fr;gap:34px 20px}.footer-brand,.footer-message,.footer-copy{grid-column:1/-1}.footer-message{font-size:27px!important}
 }
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.machine-svg,.product-media img,.problem-icon,.feature-layer,.story-track{transition:none}.sensor-nodes circle,.signal-line,.action-line,.fan-rotor{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.machine-svg,.product-media img,.feature-layer,.story-track{transition:none}.sensor-nodes circle,.signal-line,.action-line,.fan-rotor{animation:none!important}}
 
 
 /* SeedSync ORBIT-inspired editorial visual refinement | CSS only; all JS hooks preserved */
@@ -249,7 +227,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
 .section-kicker{display:flex;align-items:center;gap:13px}
 .section-kicker::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.65}
 .section-title,.crop-title,.card-title{max-width:100%;text-wrap:balance}
-.section-head p,.problem-intro p:last-child,.product-copy p,.story-copy p{word-break:keep-all}
+.section-head p,.product-copy p,.story-copy p{word-break:keep-all}
 
 /* Header remains transparent on hero and paper after scrolling, with blue header borders. */
 .site-header{padding-inline:clamp(20px,3.4vw,56px);gap:clamp(20px,3vw,44px)}
@@ -282,20 +260,6 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
 .hero-bottomline{z-index:2;position:relative;max-width:var(--editorial-width);width:100%;margin-inline:auto;padding-top:18px}
 .hero-actions .button{min-width:240px}
 .hero .text-link{align-self:center}
-
-/* Problem: asymmetric editorial opening instead of stacked title-and-copy. */
-.problem-intro{
-  width:calc(100% - 2*var(--pad-x));max-width:var(--editorial-width);
-  margin:0 auto;padding-inline:0;
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  grid-template-rows:auto auto;column-gap:clamp(46px,8vw,130px);
-  align-content:center;align-items:start;min-height:78vh
-}
-.problem-intro .section-kicker{grid-column:1;grid-row:1;margin-bottom:22px}
-.problem-intro .section-title{grid-column:1;grid-row:2}
-.problem-intro p:last-child{grid-column:2;grid-row:2;align-self:end;margin:0;max-width:630px}
-.problem-copy{padding-left:clamp(0px,2vw,26px)}
-.problem-visual svg{max-width:500px}
 
 /* Product feature composition: quiet space around strong visuals, clear arrow affordance. */
 .product-split{gap:clamp(16px,1.6vw,24px)}
@@ -417,8 +381,6 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
 @media(max-width:1100px){
   .section-head{grid-template-columns:1fr;gap:24px}
   .section-head > p{max-width:720px}
-  .problem-intro{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-height:70vh}
-  .problem-intro p:last-child{margin-top:10px}
   .hero{grid-template-columns:1fr}
   .hero-copy{align-self:center;padding-bottom:15px}
   .hero-product{min-height:500px}
