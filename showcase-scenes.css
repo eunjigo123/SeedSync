@@ -398,3 +398,24 @@
   .showcase-last-button{min-height:54px}
   .showcase-last-partner{margin-top:8px}
 }
+
+
+/* Scrolled header only: warm ivory navigation capsule (#F1EEE8).
+   Unscrolled header, A/B/C videos, CTA buttons, and carousel styles are untouched. */
+.site-header.hero-header.scrolled .desktop-nav{
+  background:#F1EEE8;
+  color:var(--scene-navy);
+  border:1px solid rgba(21,50,74,.08);
+}
+.site-header.hero-header.scrolled .desktop-nav > a,
+.site-header.hero-header.scrolled .desktop-nav .nav-item > a{
+  color:var(--scene-navy);
+}
+.site-header.hero-header.scrolled .desktop-nav > a:hover,
+.site-header.hero-header.scrolled .desktop-nav > a:focus-visible,
+.site-header.hero-header.scrolled .desktop-nav .nav-item > a:hover,
+.site-header.hero-header.scrolled .desktop-nav .nav-item:focus-within > a,
+.site-header.hero-header.scrolled .desktop-nav a.active{
+  background:var(--scene-paper);
+  color:var(--scene-navy);
+}
