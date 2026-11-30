@@ -160,6 +160,7 @@
     </div>
   </section>
 
+  <div class="scroll-hold-track" data-scroll-hold="middle">
   <!-- Middle scene: existing video and playback are preserved. -->
   <section class="seed-video-break showcase-middle" id="middle-scene" aria-labelledby="middleHeadline">
     <video class="seed-video-break-media" muted loop playsinline preload="none" aria-label="SeedSync 제품 및 기술 소개 영상">
@@ -178,37 +179,50 @@
     </div>
   </section>
 
+  </div>
+
   <!-- PRODUCTS / CUSTOM CONFIGURATION -->
-  <section class="configuration-section" id="products" data-section="products" aria-labelledby="configurationTitle">
-    <div class="configuration-copy reveal">
-      <p class="configuration-eyebrow">SEEDOPTIMA BED / CUSTOM CONFIGURATION</p>
-      <h2 class="configuration-title" id="configurationTitle">작물에 맞춰
-        <span>기기의 구조부터 설계합니다</span>
-      </h2>
-      <p class="configuration-intro">작물별 육묘 조건을 고려해 포트의 수량과 간격, 깊이, 환경 제어 기준을 구성합니다</p>
+  <div class="scroll-hold-track" data-scroll-hold="configuration">
+    <section class="configuration-section" id="products" data-section="products" aria-labelledby="configurationTitle">
+      <div class="configuration-shell">
+        <header class="configuration-heading reveal" id="flagship">
+          <p class="configuration-eyebrow">SEEDOPTIMA BED / CUSTOM CONFIGURATION</p>
+          <h2 class="configuration-title" id="configurationTitle">작물에 맞춰 <span>기기의 구조부터 설계합니다</span></h2>
+          <p class="configuration-intro">작물별 육묘 조건을 고려해 포트의 수량과 간격, 깊이, 환경 제어 기준을 구성합니다</p>
+        </header>
 
-      <div class="configuration-choices" aria-label="제품 구성 방식">
-        <div class="configuration-choice">
-          <span class="configuration-choice-label">01 / STANDARD MODEL</span>
-          <strong>사전 구성 모델</strong>
-          <p>작물별로 정리된 설계 구성을 기준으로 모델을 선택합니다</p>
+        <div class="configuration-choices" aria-label="제품 구성 방식">
+          <article class="configuration-choice configuration-choice--standard reveal">
+            <div class="configuration-choice-copy">
+              <p class="configuration-choice-label">01 / STANDARD MODEL</p>
+              <h3>사전 구성 모델</h3>
+              <p>작물별로 정리된 설계 구성을 기준으로 모델을 선택합니다</p>
+            </div>
+            <div class="configuration-choice-graphic" aria-hidden="true">
+              <div class="configuration-tray configuration-tray--standard"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+              <span>PORT LAYOUT / STANDARD</span>
+            </div>
+          </article>
+
+          <article class="configuration-choice configuration-choice--custom reveal">
+            <div class="configuration-choice-copy">
+              <p class="configuration-choice-label">02 / CUSTOM MODEL</p>
+              <h3>맞춤 구성 모델</h3>
+              <p>농가의 작물 특성과 재배 목적에 맞춰 포트 배치를 조정합니다</p>
+            </div>
+            <div class="configuration-choice-graphic" aria-hidden="true">
+              <div class="configuration-tray configuration-tray--custom"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+              <span>PORT LAYOUT / CUSTOM</span>
+            </div>
+          </article>
         </div>
-        <div class="configuration-choice">
-          <span class="configuration-choice-label">02 / CUSTOM MODEL</span>
-          <strong>맞춤 구성 모델</strong>
-          <p>농가의 작물 특성과 재배 목적에 맞춰 포트 배치를 조정합니다</p>
+        <div class="configuration-bottom">
+          <p>배치 도형은 구성 방식의 차이를 설명하기 위한 예시입니다</p>
+          <a class="configuration-link" href="seedoptima-bed.html">SeedOptima Bed 제품 구성 알아보기 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <a class="configuration-link" href="seedoptima-bed.html">SeedOptima Bed 제품 구성 알아보기 <span aria-hidden="true">↗</span></a>
-    </div>
-
-    <figure class="configuration-media reveal" id="flagship">
-      <div class="configuration-image-stage">
-        <img src="optima1.png" alt="SeedOptima Bed 토양 기반 자동 육묘 기기 실물" loading="lazy" decoding="async">
-      </div>
-      <figcaption>SEEDSYNC / CROP-SPECIFIC CONFIGURATION</figcaption>
-    </figure>
-  </section>
+    </section>
+  </div>
 
   <!-- GROWERS / AGRICULTURAL CUSTOMER GROUPS -->
   <section class="growers-section" id="growers" data-section="products" aria-labelledby="growersTitle">
