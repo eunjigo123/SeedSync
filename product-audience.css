@@ -414,3 +414,77 @@
   #growers .growers-offer strong{font-size:clamp(23px,1.7vw,29px);margin:12px 0}
   #growers .growers-link{margin-top:21px}
 }
+
+
+/* BUILT FOR GROWERS | Fit the full viewport below the measured header.
+   Only growers is changed. If text exceeds the viewport, natural height remains. */
+@media(min-width:1101px){
+  #growers.growers-section{
+    min-height:100svh;
+    height:auto;
+    padding-top:calc(var(--growers-header-height,78px) + clamp(12px,1.6svh,20px));
+    padding-bottom:clamp(18px,2.5svh,31px);
+    box-sizing:border-box;
+  }
+  #growers .growers-heading{
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.68fr);
+  }
+  #growers .growers-eyebrow{
+    margin-bottom:clamp(7px,1.2svh,14px);
+    font-size:clamp(14px,1vw,18px);
+  }
+  #growers .growers-title{
+    font-size:clamp(40px,3.25vw,63px);
+    line-height:1.12;
+  }
+  #growers .growers-heading > p{
+    font-size:clamp(17px,1.1vw,20px);
+    line-height:1.55;
+  }
+  #growers .growers-audience{
+    margin-top:clamp(19px,3svh,33px);
+    gap:clamp(14px,1.5vw,25px);
+  }
+  #growers .growers-persona{
+    gap:clamp(11px,1vw,18px);
+  }
+  #growers .growers-number{
+    font-size:clamp(44px,3.3vw,65px);
+  }
+  #growers .growers-persona h3{
+    font-size:clamp(24px,1.7vw,33px);
+  }
+  #growers .growers-need{
+    min-height:0;
+    margin-top:clamp(7px,1svh,12px);
+    font-size:clamp(16px,1.02vw,19px);
+  }
+  #growers .growers-offer{
+    min-height:clamp(186px,23svh,228px);
+    margin-top:clamp(10px,1.3svh,16px);
+    padding:clamp(17px,1.5vw,26px);
+  }
+  #growers .growers-offer-label{
+    font-size:clamp(12px,.84vw,15px);
+  }
+  #growers .growers-offer strong{
+    font-size:clamp(23px,1.6vw,31px);
+    margin:clamp(10px,1.5svh,17px) 0 clamp(9px,1.4svh,15px);
+  }
+  #growers .growers-offer p{
+    font-size:clamp(15px,1.01vw,18px);
+    line-height:1.54;
+  }
+  #growers .growers-link{
+    margin-top:clamp(15px,2.2svh,25px);
+    font-size:clamp(16px,1.1vw,20px);
+  }
+}
+/* Short and narrow displays never crop the solution copy to force pinning */
+@media(min-width:1101px) and (max-height:739px){
+  #growers.growers-section{
+    height:auto;
+    min-height:100svh;
+    padding-bottom:37px;
+  }
+}
