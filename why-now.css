@@ -154,7 +154,7 @@
   #problem .why-now-shell{gap:clamp(30px,4vh,48px)}
   #problem .why-now-title{font-size:clamp(42px,5vw,65px)}
   #problem .why-now-main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px}
-  #problem .why-now-metric-figure{font-size:clamp(90px,11.9vw,165px)}
+  #problem .why-now-metric-figure{font-size:clamp(78px,10vw,145px)}
   #problem .why-now-context h3{font-size:clamp(29px,3.2vw,42px)}
 }
 @media(max-height:800px) and (min-width:901px){
@@ -193,7 +193,7 @@
   #problem .why-now-kicker{font-size:15px;letter-spacing:.085em;margin-bottom:18px}
   #problem .why-now-title{font-size:clamp(37px,8.4vw,58px);line-height:1.2}
   #problem .why-now-metric-label{font-size:15px}
-  #problem .why-now-metric-figure{font-size:clamp(84px,20vw,145px)}
+  #problem .why-now-metric-figure{font-size:clamp(60px,16vw,108px)}
   #problem .why-now-metric-explain{font-size:19px}
   #problem .why-now-metric-period{font-size:17px}
   #problem .why-now-context-kicker{font-size:15px;margin-bottom:12px}
