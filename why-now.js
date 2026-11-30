@@ -1,5 +1,6 @@
-/* SeedSync WHY NOW: isolated scroll entry motion and energy-price count-up
-   No scroll locking and no changes to the A/B/C video or carousel controllers */
+/* SeedSync WHY NOW: one desktop sticky scroll beat, entry motion and price count-up
+   No wheel trapping; pinning ends naturally inside #problem
+   A/B/C videos and carousel controllers stay untouched */
 (() => {
   'use strict';
 
@@ -30,6 +31,49 @@
       });
       section.classList.add('is-enhanced');
     });
+
+    /* The first WHY NOW occupies one full viewport, then stays pinned
+       for a single short scroll beat before the second scene enters
+       Enable only when the viewport has room and motion is permitted */
+    const firstScene = sections.find((section) => section.id === 'problem');
+    const canPin = window.matchMedia('(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+    let pinFrameQueued = false;
+
+    const syncPinProgress = () => {
+      pinFrameQueued = false;
+      if (!firstScene || !firstScene.classList.contains('is-scroll-pinned')) return;
+      const rect = firstScene.getBoundingClientRect();
+      const pinDistance = Math.max(1, firstScene.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / pinDistance));
+      firstScene.style.setProperty('--wn-pin-progress', progress.toFixed(3));
+      firstScene.classList.toggle('is-holding', rect.top <= 0 && rect.bottom > window.innerHeight);
+    };
+
+    const schedulePinSync = () => {
+      if (pinFrameQueued) return;
+      pinFrameQueued = true;
+      window.requestAnimationFrame(syncPinProgress);
+    };
+
+    const syncPinAvailability = () => {
+      if (!firstScene) return;
+      const enabled = canPin.matches;
+      firstScene.classList.toggle('is-scroll-pinned', enabled);
+      if (!enabled) {
+        firstScene.classList.remove('is-holding');
+        firstScene.style.removeProperty('--wn-pin-progress');
+      }
+      schedulePinSync();
+    };
+
+    syncPinAvailability();
+    if (typeof canPin.addEventListener === 'function') {
+      canPin.addEventListener('change', syncPinAvailability);
+    } else if (typeof canPin.addListener === 'function') {
+      canPin.addListener(syncPinAvailability);
+    }
+    window.addEventListener('scroll', schedulePinSync, { passive: true });
+    window.addEventListener('resize', schedulePinSync);
 
     let countStarted = false;
     const animateCount = () => {
