@@ -587,3 +587,39 @@
 /* Native horizontal touch scrolling for research cards. */
 #crop-data .crop-track{touch-action:auto}
 #crop-data .crop-card img{user-select:none;-webkit-user-drag:none}
+
+
+/* Full-bleed crop photography: preserve the original 5:4 framing.
+   Width determines height; no letterboxing, fixed-height clipping or hover shift. */
+#crop-data .crop-card img,
+.crop-section.equipment .crop-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:5/4;
+  object-fit:cover;
+  object-position:center;
+  flex:0 0 auto;
+  border:0;
+  border-radius:0;
+  margin:0;
+  padding:0;
+  transform:none;
+  outline:none;
+  filter:none;
+}
+#crop-data .crop-card:hover img,
+#crop-data .crop-card:focus-visible img,
+.crop-section.equipment .crop-card:hover img,
+.crop-section.equipment .crop-card:focus-visible img{
+  transform:none;
+}
+#crop-data .crop-card.is-current{
+  outline:2px solid var(--green);
+  outline-offset:-2px;
+  box-shadow:none;
+}
+#crop-data .crop-card,
+.crop-section.equipment .crop-card{
+  flex-shrink:0;
+}
