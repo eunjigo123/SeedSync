@@ -11,6 +11,10 @@
   .scroll-hold-track.is-scroll-pinned{
     height:calc(100svh + clamp(260px,50svh,550px));
   }
+  /* A clearly perceptible single hold for the configuration comparison only */
+  .scroll-hold-track.is-scroll-pinned[data-scroll-hold="configuration"]{
+    height:calc(100svh + clamp(340px,72svh,780px));
+  }
   .scroll-hold-track.is-scroll-pinned > #middle-scene,
   .scroll-hold-track.is-scroll-pinned > #products{
     position:sticky;
