@@ -419,3 +419,28 @@
   background:var(--scene-paper);
   color:var(--scene-navy);
 }
+
+
+/* B scene viewport fit: explicitly requested full-screen height and header-aware copy inset.
+   Only the middle scene is affected; A and C retain their existing layouts. */
+.seed-video-break.showcase-middle{
+  height:100svh;
+  min-height:100svh;
+  padding-top:var(--showcase-b-header-height,70px);
+  box-sizing:border-box;
+}
+@media(max-width:760px){
+  .seed-video-break.showcase-middle{
+    height:100svh;
+    min-height:100svh;
+    padding-top:var(--showcase-b-header-height,68px);
+  }
+}
+/* Avoid cropping captions on unusually short landscape screens. */
+@media(max-height:650px){
+  .seed-video-break.showcase-middle{
+    height:auto;
+    min-height:100svh;
+    padding-bottom:clamp(20px,4vh,42px);
+  }
+}
