@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="showcase-scenes.css">
   <link rel="stylesheet" href="carousel-showcase.css">
   <link rel="stylesheet" href="why-now.css">
+<link rel="stylesheet" href="product-audience.css">
 </head>
 <body>
 <header class="site-header hero-header" id="header">
@@ -177,79 +178,70 @@
     </div>
   </section>
 
-  <section class="products section" id="products" data-section="products">
-    <div class="section-head reveal">
-      <div><p class="section-kicker">SEEDSYNC PRODUCTS</p><h2 class="section-title">작물을 키우는<br>두 가지 방식.</h2></div>
-      <p>농가가 직접 안정적인 육묘 환경을 만들 수 있는 시스템과, 초기 생육 관리가 어려운 작물의 우수 묘를 함께 제공합니다.</p>
+  <!-- PRODUCTS / CUSTOM CONFIGURATION -->
+  <section class="configuration-section" id="products" data-section="products" aria-labelledby="configurationTitle">
+    <div class="configuration-copy reveal">
+      <p class="configuration-eyebrow">SEEDOPTIMA BED / CUSTOM CONFIGURATION</p>
+      <h2 class="configuration-title" id="configurationTitle">작물에 맞춰
+        <span>기기의 구조부터 설계합니다</span>
+      </h2>
+      <p class="configuration-intro">작물별 육묘 조건을 고려해 포트의 수량과 간격, 깊이, 환경 제어 기준을 구성합니다</p>
+
+      <div class="configuration-choices" aria-label="제품 구성 방식">
+        <div class="configuration-choice">
+          <span class="configuration-choice-label">01 / STANDARD MODEL</span>
+          <strong>사전 구성 모델</strong>
+          <p>작물별로 정리된 설계 구성을 기준으로 모델을 선택합니다</p>
+        </div>
+        <div class="configuration-choice">
+          <span class="configuration-choice-label">02 / CUSTOM MODEL</span>
+          <strong>맞춤 구성 모델</strong>
+          <p>농가의 작물 특성과 재배 목적에 맞춰 포트 배치를 조정합니다</p>
+        </div>
+      </div>
+      <a class="configuration-link" href="seedoptima-bed.html">SeedOptima Bed 제품 구성 알아보기 <span aria-hidden="true">↗</span></a>
     </div>
 
-    <div class="product-split" id="productSplit" data-active="system">
-      <article class="product-choice product-system reveal" data-product-choice="system" tabindex="0">
-        <div class="product-media product-system-media">
-          <svg class="product-machine" viewBox="0 0 720 560" aria-label="Seed Optima Bed illustration">
-            <path d="M150 125 200 70h320l50 55"/><rect x="130" y="125" width="460" height="300"/><line x1="175" y1="250" x2="545" y2="250"/><line x1="175" y1="350" x2="545" y2="350"/>
-            <rect x="200" y="205" width="55" height="45"/><rect x="295" y="205" width="55" height="45"/><rect x="390" y="205" width="55" height="45"/>
-            <path class="leaf" d="M228 205c-20-20-18-39-4-49 19 11 23 29 4 49ZM228 205c18-24 37-26 49-14-7 19-24 27-49 14Z"/>
-            <rect x="190" y="377" width="300" height="30"/><circle cx="220" cy="392" r="6"/><circle cx="300" cy="392" r="6"/><circle cx="380" cy="392" r="6"/><circle cx="460" cy="392" r="6"/>
-          </svg>
-          <button class="hotspot hs-1" type="button" data-hotspot="온·습도 관리" aria-label="온·습도 관리 hotspot">01</button>
-          <button class="hotspot hs-2" type="button" data-hotspot="토양수분 확인" aria-label="토양수분 확인 hotspot">02</button>
-          <button class="hotspot hs-3" type="button" data-hotspot="CO₂ 모니터링" aria-label="CO2 모니터링 hotspot">03</button>
-          <button class="hotspot hs-4" type="button" data-hotspot="자동 관수" aria-label="자동 관수 hotspot">04</button>
-          <button class="hotspot hs-5" type="button" data-hotspot="환기 제어" aria-label="환기 제어 hotspot">05</button>
-          <button class="hotspot hs-6" type="button" data-hotspot="작물별 환경 설정" aria-label="작물별 환경 설정 hotspot">06</button>
-          <div class="hotspot-panel" id="hotspotPanel"><b>01</b><span>온·습도 관리</span></div>
-        </div>
-        <div class="product-copy">
-          <div><p class="eyebrow">PRODUCT 01 / FLAGSHIP SYSTEM</p><h3 class="card-title">작물에 필요한 환경을<br>하나의 시스템으로.</h3></div><span class="product-arrow">↗</span>
-          <p>온도, 습도, 토양수분, CO₂ 등 환경을 확인하고 관수와 환기 장치를 자동으로 제어하는 토양 기반 자동 육묘 시스템입니다.</p>
-          <a class="text-link product-cta" href="seedoptima-bed.html">Seed Optima Bed 자세히 보기 →</a>
-        </div>
-      </article>
-
-      <article class="product-choice product-seedling reveal" data-product-choice="seedling" tabindex="0">
-        <div class="product-media"><img src="ginseng.png" alt="인삼 육묘" loading="lazy"></div>
-        <div class="product-copy">
-          <div><p class="eyebrow">PRODUCT 02 / PREMIUM SEEDLINGS</p><h3 class="card-title">발아와 초기 관리가 어려운 작물은<br>묘부터 안정적으로.</h3></div><span class="product-arrow">↗</span>
-          <p>인삼 · 비트 · 아스파라거스 · 더덕 · 셀러리 · 우엉 · 스테비아처럼 초기 생육 관리가 중요한 고부가가치 작물의 묘를 생산합니다.</p>
-          <a class="text-link product-cta" href="premium-seedlings.html">프리미엄 묘 알아보기 →</a>
-        </div>
-      </article>
-    </div>
+    <figure class="configuration-media reveal" id="flagship">
+      <div class="configuration-image-stage">
+        <img src="optima1.png" alt="SeedOptima Bed 토양 기반 자동 육묘 기기 실물" loading="lazy" decoding="async">
+      </div>
+      <figcaption>SEEDSYNC / CROP-SPECIFIC CONFIGURATION</figcaption>
+    </figure>
   </section>
 
-  <section class="flagship-section" id="flagship" data-section="products" aria-labelledby="flagship-title">
-    <div class="flagship-shell">
-      <div class="flagship-heading reveal">
-        <div class="flagship-overline"><span>SEEDSYNC / 01</span><span>FLAGSHIP AUTOMATED NURSERY</span></div>
-        <h2 class="flagship-title" id="flagship-title">SEED<br>OPTIMA <span>BED.</span></h2>
-        <p class="flagship-tagline">발아의 차이를,<br>관리 가능한 환경으로.</p>
+  <!-- GROWERS / AGRICULTURAL CUSTOMER GROUPS -->
+  <section class="growers-section" id="growers" data-section="products" aria-labelledby="growersTitle">
+    <div class="growers-shell">
+      <header class="growers-heading reveal">
+        <div>
+          <p class="growers-eyebrow">BUILT FOR GROWERS</p>
+          <h2 class="growers-title" id="growersTitle">농가마다 필요한 자동화의
+            <span>시작점은 다릅니다</span>
+          </h2>
+        </div>
+        <p>농가의 경험과 작물, 운영 방식에 맞춰 육묘 자동화의 활용 방향을 제안합니다</p>
+      </header>
+
+      <div class="growers-audience" aria-label="SeedSync 주요 도입 대상">
+        <article class="reveal">
+          <span class="growers-number" aria-hidden="true">01</span>
+          <h3>귀농 초기 농가</h3>
+          <p>작물별 육묘 기준을 활용해 초기 생육 환경을 관리하려는 농가</p>
+        </article>
+        <article class="reveal">
+          <span class="growers-number" aria-hidden="true">02</span>
+          <h3>특수작물 중소농가</h3>
+          <p>발아와 초기 생육 조건이 까다로운 작물을 재배하는 농가</p>
+        </article>
+        <article class="reveal">
+          <span class="growers-number" aria-hidden="true">03</span>
+          <h3>청년농</h3>
+          <p>반복적인 환경 관리에 자동제어와 작물별 데이터를 적용하려는 농가</p>
+        </article>
       </div>
 
-      <div class="flagship-visual-wrap">
-        <div class="photo-slot photo-slot--front" data-photo-slot="product-front" role="img" aria-label="향후 제품 정면사진을 넣을 영역">
-          <div class="photo-slot-top"><span>PHOTO / 01</span><span>FRONT VIEW</span></div>
-          <div class="photo-slot-center">
-            <span class="photo-slot-cross" aria-hidden="true">+</span>
-            <strong>제품 정면사진</strong>
-            <span>IMAGE PLACEHOLDER</span>
-          </div>
-          <div class="photo-slot-bottom"><span>SEED OPTIMA BED</span><span>TO BE UPLOADED ↗</span></div>
-        </div>
-        <span class="flagship-visual-caption">PRODUCT IMAGE / READY FOR ACTUAL PHOTO</span>
-      </div>
-
-      <div class="flagship-foot">
-        <div class="flagship-summary">
-          <p>종자별 발아와 초기 생육에 맞는 환경을 위해 설계한 <strong>토양 기반 자동 육묘 시스템.</strong></p>
-          <a class="flagship-link" href="seedoptima-bed.html">제품 상세 알아보기 <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="flagship-specs" aria-label="제품 핵심 설계">
-          <div><span>01 / GROW</span><strong>SOIL BASED</strong><small>토양을 활용한 육묘</small></div>
-          <div><span>02 / DEPTH</span><strong>20cm+</strong><small>토양 깊이 설계 기준</small></div>
-          <div><span>03 / CONTROL</span><strong>LOCAL SEQUENCE</strong><small>릴레이·접점 기반 제어</small></div>
-        </div>
-      </div>
+      <a class="growers-link reveal" href="contact.html?type=install">우리 농가에 맞는 구성 상담하기 <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
