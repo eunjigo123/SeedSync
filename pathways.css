@@ -285,3 +285,54 @@
     height:auto;
   }
 }
+
+
+/* TWO WAYS TO START | Keep each service directly under its heading
+   Move both descriptions and links into the first screen without a central void */
+@media(min-width:1101px) and (min-height:700px){
+  #value.pathways-section{
+    min-height:100svh;
+    height:100svh;
+    grid-template-rows:minmax(0,1fr);
+  }
+  #value .pathways-panel{
+    min-height:100svh;
+    height:100svh;
+    justify-content:flex-start;
+    align-items:stretch;
+    gap:clamp(22px,3.8svh,38px);
+    padding-top:calc(var(--pathways-header-height,70px) + clamp(12px,2svh,22px));
+    padding-bottom:clamp(20px,3svh,36px);
+  }
+  #value .pathways-panel--seedlings{
+    gap:clamp(24px,4svh,41px);
+  }
+  #value .pathways-overline{
+    margin-bottom:clamp(9px,1.3svh,15px);
+  }
+  #value .pathways-intro h2{
+    font-size:clamp(38px,min(3.0vw,6.8svh),61px);
+    line-height:1.15;
+  }
+  #value .pathways-seedlings-head h3{
+    font-size:clamp(43px,min(3.6vw,7.4svh),69px);
+  }
+  #value .pathways-service{
+    margin:0;
+  }
+  #value .pathways-service-kicker{
+    margin-bottom:clamp(10px,1.5svh,16px);
+  }
+  #value .pathways-service-lead{
+    margin-top:clamp(12px,2svh,20px);
+  }
+  #value .pathways-service-description{
+    margin-top:clamp(8px,1.2svh,14px);
+  }
+  #value .pathways-service-status{
+    margin-top:clamp(9px,1.5svh,16px);
+  }
+  #value .pathways-link{
+    margin-top:clamp(15px,2.3svh,25px);
+  }
+}
