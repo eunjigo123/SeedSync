@@ -583,3 +583,7 @@
  #crop-data .section-actions{justify-content:flex-start}
  #crop-data .crop-head .section-kicker{white-space:normal}
 }
+
+/* Native horizontal touch scrolling for research cards. */
+#crop-data .crop-track{touch-action:auto}
+#crop-data .crop-card img{user-select:none;-webkit-user-drag:none}
