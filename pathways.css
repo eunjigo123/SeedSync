@@ -337,22 +337,10 @@
   }
 }
 
-/* TWO WAYS TO START | Center text within each half-panel.
-   Keep the existing type scale, colors, copy, and responsive layout. */
+/* TWO WAYS TO START | Vertically center each text group.
+   Preserve the original left alignment and existing responsive spacing. */
 #value .pathways-panel{
-  text-align:center;
-}
-#value .pathways-intro h2,
-#value .pathways-seedlings-head h3,
-#value .pathways-service-description{
-  margin-left:auto;
-  margin-right:auto;
-}
-#value .pathways-service-status{
-  align-self:center;
-}
-#value .pathways-link{
   justify-content:center;
-  margin-left:auto;
-  margin-right:auto;
+  align-items:stretch;
+  text-align:left;
 }
