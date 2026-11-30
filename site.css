@@ -116,15 +116,6 @@ h1,h2,h3,h4{margin:0}
 .farm-machine .frame,.farm-machine .feature-layer>*{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.farm-machine text{fill:currentColor;font-family:var(--font-display);font-size:34px}.feature-layer{opacity:.1;transition:opacity .4s ease,filter .4s ease}.farm-tech-stage[data-feature="0"] .feature-control,.farm-tech-stage[data-feature="1"] .feature-soil,.farm-tech-stage[data-feature="2"] .feature-depth,.farm-tech-stage[data-feature="3"] .feature-maintenance{opacity:1;filter:drop-shadow(0 0 10px rgba(53,174,209,.18))}
 .farm-tech-steps{padding:40vh 0}.farm-tech-step{min-height:90vh;display:flex;flex-direction:column;justify-content:center}.farm-tech-step .meta{color:var(--paper)}.farm-tech-step h3{font-family:var(--font-display);font-size:clamp(42px,4vw,66px);line-height:1.12;color:var(--blue);margin:18px 0}.farm-tech-step p{color:var(--paper);max-width:650px}.farm-tech-step strong{font-size:20px;line-height:1.6}.farm-tech-step .text-link{color:var(--paper);border-color:var(--navy);align-self:flex-start;margin-top:24px}
 
-/* Why SeedOptima */
-.value-story{background:var(--paper);position:relative;padding:0 var(--pad-x)}
-.value-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(420px,1.18fr);gap:7vw;align-items:start}
-.value-stage{position:sticky;top:110px;min-height:calc(100vh - 150px);padding:var(--section-y) 0;display:flex;flex-direction:column;justify-content:center}
-.value-tabs{display:flex;gap:20px;flex-wrap:wrap;margin-top:36px}.value-tab{border:0;border-bottom:var(--line) solid transparent;background:transparent;padding:0 0 6px;font-family:var(--font-display);font-size:18px}.value-tab.active{border-color:var(--navy)}
-.value-display{margin-top:52px}.value-display strong{display:block;font-family:var(--font-display);font-size:clamp(96px,12vw,190px);line-height:.88;letter-spacing:-.035em;color:var(--navy)}.value-display h3{font-family:var(--font-display);font-size:36px;line-height:1.2;margin:24px 0 12px;color:var(--navy)}.value-display p{margin:0;max-width:610px;color:var(--navy)}
-.value-progress{display:flex;gap:8px;margin-top:34px}.value-progress i{display:block;height:6px;flex:1;background:rgba(21,50,74,.16)}.value-progress i.active{background:var(--green)}
-.value-scroll{padding:42vh 0}.value-step{min-height:92vh;display:flex;align-items:center}.value-step-card{width:100%;padding:36px 0;border-top:var(--line) solid var(--navy);border-bottom:var(--line) solid var(--navy)}.value-step-card .meta{color:var(--navy)}.value-step-card h3{font-family:var(--font-display);font-size:36px;margin:26px 0 16px;color:var(--navy)}.value-step-card p{margin:0;max-width:640px;color:var(--navy)}.value-step-card .text-link{margin-top:22px}
-
 /* Crop data + existing 5:4 carousels */
 .crop-section{padding:110px var(--pad-x);overflow:hidden}.crop-section.seedling{background:var(--paper);color:var(--navy)}.crop-section.equipment{background:var(--navy);color:var(--paper)}
 .crop-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:40px}.crop-title{font-family:var(--font-display);font-size:clamp(48px,5.2vw,82px);line-height:1.08}.crop-summary{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;max-width:560px;align-items:baseline}.crop-summary strong{font-family:var(--font-display);font-size:42px}.crop-summary span{font-size:18px;line-height:1.5}
@@ -180,7 +171,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
   .hero{grid-template-columns:1fr;padding-top:104px}.hero-product{min-height:560px}.hero-bottomline{margin-top:20px}
   .section-head{grid-template-columns:1fr;gap:24px}
   .product-split,.product-split[data-active]{grid-template-columns:1fr}.farm-tech-layout,.how-layout{grid-template-columns:1fr}.farm-tech-stage,.how-stage{position:relative;top:auto;min-height:auto;padding-bottom:20px}.farm-tech-heading,.how-heading{position:relative;top:auto;margin-bottom:20px}.farm-tech-steps,.how-steps{padding:0}.farm-tech-step,.how-steps article{min-height:auto;padding:60px 0;border-top:var(--line) solid var(--navy)}
-  .value-layout,.rental-layout{grid-template-columns:1fr}.value-stage,.rental-stage{position:relative;top:auto;min-height:auto;padding-bottom:40px}.value-scroll,.rental-steps{padding:0}.value-step,.rental-steps article{min-height:auto;padding:40px 0}
+  .rental-layout{grid-template-columns:1fr}.rental-stage{position:relative;top:auto;min-height:auto;padding-bottom:40px}.rental-steps{padding:0}.rental-steps article{min-height:auto;padding:40px 0}
   .crop-head{align-items:flex-start}.crop-data-panel{grid-template-columns:1fr}.crop-data-panel dl{grid-template-columns:repeat(2,1fr)}
   .proof-numbers{grid-template-columns:1fr 1fr}.proof-target{grid-template-columns:1fr}.target-flow{grid-template-columns:auto auto auto auto auto}.validation-track{grid-template-columns:repeat(2,1fr);row-gap:48px}.validation-track::before{display:none}
   .story-slide{grid-template-columns:1fr}.story-visual{min-height:420px}.lab-grid{grid-template-columns:1fr}.lab-card{grid-template-columns:240px 1fr}.about-panels{grid-template-columns:1fr}.about-panels article{min-height:360px;border-right:0;border-bottom:var(--line) solid var(--navy)}.about-panels article:last-child{border-bottom:0}.about-panels svg{margin:40px 0}
@@ -193,7 +184,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
   .hero{padding:94px 20px 28px;min-height:auto}.hero h1{font-size:48px;line-height:1.12}.hero-product{min-height:420px}.hero-bottomline{display:grid;gap:12px;font-size:15px}
   .products{padding:78px 20px}.product-split{gap:64px}.hotspot{width:42px;height:42px;font-size:15px}.hotspot-panel{right:12px;bottom:12px;min-width:190px;padding:12px}.product-copy{grid-template-columns:1fr auto}
   .farm-tech-layout,.how-layout{padding:0 20px}.farm-machine-wrap{min-height:480px;padding-top:30px}.farm-tech-step h3,.how-steps h3{font-size:38px}.how-machine{margin-top:20px}.process-legend{font-size:13px;gap:5px}
-  .value-story,.rental-story{padding:0 20px}.value-stage,.rental-stage{padding:80px 0 34px}.value-display strong{font-size:82px}.value-display h3,.rental-display h3{font-size:30px}.value-step-card h3{font-size:30px}.value-tabs{gap:10px}.value-tab{font-size:15px}.rental-display strong{font-size:68px}.ownership-line{font-size:12px;gap:6px}
+  .rental-story{padding:0 20px}.rental-stage{padding:80px 0 34px}.rental-display h3{font-size:30px}.rental-display strong{font-size:68px}.ownership-line{font-size:12px;gap:6px}
   .crop-section{padding:82px 20px}.crop-summary{display:none}.crop-data-panel h3{font-size:58px}.crop-data-panel dl{grid-template-columns:1fr 1fr}.crop-data-panel dd{font-size:21px}.crop-card{flex-basis:82vw}.crop-card h4{font-size:27px}
   .proof-numbers{grid-template-columns:1fr}.proof-stat strong{font-size:90px}.proof-target{padding:30px 0}.target-flow{grid-template-columns:1fr 1fr;gap:8px}.target-flow i{display:none}.target-flow strong{font-size:44px}.validation-track{grid-template-columns:1fr;gap:30px}.validation-step{padding:0 0 0 46px}.validation-step::before{top:3px}.validation-track::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:var(--line);background:var(--navy);z-index:0}.validation-step::before{z-index:1}
   .story-visual{min-height:320px}.story-copy h3{font-size:36px}.story-controls{grid-template-columns:auto 1fr auto auto}.next-field{align-items:flex-start}.next-field span{margin-left:0;width:100%}
@@ -215,7 +206,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
   width:100%;max-width:var(--editorial-width);margin-left:auto;margin-right:auto
 }
 :is(.crop-section) > :is(.crop-head,.crop-data-panel,.crop-track,.carousel-footer),
-:is(.value-layout,.rental-layout,.farm-tech-layout,.how-layout){
+:is(.rental-layout,.farm-tech-layout,.how-layout){
   width:100%;max-width:var(--editorial-width);margin-left:auto;margin-right:auto
 }
 .section-head{
@@ -290,8 +281,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
 }
 .farm-tech-steps,.how-steps{min-width:0}
 .farm-tech-step h3,.how-steps h3{max-width:620px}
-.value-layout,.rental-layout{gap:clamp(38px,6vw,100px)}
-.value-step-card{border-bottom:0;padding:36px 0 58px}
+.rental-layout{gap:clamp(38px,6vw,100px)}
 
 /* Crop library: 5:4 images, clear information beneath and a consistent arrow symbol. */
 .crop-head{gap:clamp(24px,4vw,60px)}
@@ -384,7 +374,7 @@ dialog{border:var(--line) solid var(--navy);padding:0;background:var(--paper);co
   .hero{grid-template-columns:1fr}
   .hero-copy{align-self:center;padding-bottom:15px}
   .hero-product{min-height:500px}
-  .farm-tech-layout,.how-layout,.value-layout,.rental-layout{gap:30px}
+  .farm-tech-layout,.how-layout,.rental-layout{gap:30px}
   .story-slide{grid-template-columns:1fr}
   .final-cta-inner{display:block}
   .final-cta-inner > p:not(.section-kicker){max-width:800px;margin-top:28px}
