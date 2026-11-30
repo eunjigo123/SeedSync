@@ -6,7 +6,8 @@
   const init = () => {
     const tracks = [
       document.querySelector('[data-scroll-hold="middle"]'),
-      document.querySelector('[data-scroll-hold="configuration"]')
+      document.querySelector('[data-scroll-hold="configuration"]'),
+      document.querySelector('[data-scroll-hold="growers"]')
     ];
     if (tracks.some((track) => !track)) return;
 
@@ -15,6 +16,16 @@
     );
     let resizeFrame = 0;
     let scrollFrame = 0;
+    const growers = document.querySelector('#growers.growers-section');
+    const siteHeader = document.querySelector('#header');
+
+    const updateGrowersHeaderInset = () => {
+      if (!growers || !siteHeader) return;
+      const measured = Math.ceil(siteHeader.getBoundingClientRect().height);
+      if (measured > 0 && Number.isFinite(measured)) {
+        growers.style.setProperty('--growers-header-height', measured + 'px');
+      }
+    };
 
     const updateHoldState = () => {
       scrollFrame = 0;
@@ -38,6 +49,7 @@
     const sync = () => {
       resizeFrame = 0;
       tracks.forEach((track) => track.classList.remove('is-scroll-pinned', 'is-holding'));
+      updateGrowersHeaderInset();
       if (eligible.matches) {
         const availableHeight = window.innerHeight;
         for (const track of tracks) {
@@ -56,6 +68,17 @@
             const requiredHeight = contentHeight + paddingTop + paddingBottom;
 
             // Keep the no-clipping guarantee for compact laptop windows
+            if (content && requiredHeight <= availableHeight + 2) {
+              track.classList.add('is-scroll-pinned');
+            }
+          } else if (track.dataset.scrollHold === 'growers') {
+            // Measure the three solutions plus actual padding and the fixed header inset
+            // Pin only when the entire section fits within one viewport
+            const content = scene.querySelector('.growers-shell');
+            const style = window.getComputedStyle(scene);
+            const top = parseFloat(style.paddingTop) || 0;
+            const bottom = parseFloat(style.paddingBottom) || 0;
+            const requiredHeight = (content?.getBoundingClientRect().height || 0) + top + bottom;
             if (content && requiredHeight <= availableHeight + 2) {
               track.classList.add('is-scroll-pinned');
             }
@@ -79,6 +102,10 @@
     window.addEventListener('resize', scheduleSync, { passive: true });
     window.addEventListener('scroll', scheduleHoldState, { passive: true });
     window.visualViewport?.addEventListener('resize', scheduleSync, { passive: true });
+    if (siteHeader && 'ResizeObserver' in window) {
+      const headerResizeObserver = new ResizeObserver(scheduleSync);
+      headerResizeObserver.observe(siteHeader);
+    }
     if (typeof eligible.addEventListener === 'function') {
       eligible.addEventListener('change', scheduleSync);
     } else if (typeof eligible.addListener === 'function') {
