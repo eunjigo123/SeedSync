@@ -1,0 +1,204 @@
+/* SeedSync WHY NOW | Carbon-inspired editorial typography
+   Isolated to #problem, preserving the frozen A/B/C video scenes,
+   the existing font definitions, brand palette and carousel components */
+
+#problem.why-now-story{
+  position:relative;
+  background:var(--navy);
+  color:var(--paper);
+  min-height:calc(100svh - 78px);
+  padding:clamp(38px,5.6vh,74px) var(--pad-x) clamp(28px,4.8vh,58px);
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  scroll-margin-top:78px;
+  overflow:hidden;
+}
+#problem .why-now-shell{
+  width:100%;
+  max-width:1520px;
+  margin-inline:auto;
+  display:flex;
+  flex-direction:column;
+  gap:clamp(33px,5vh,68px);
+}
+#problem .why-now-heading{
+  width:100%;
+  max-width:1420px;
+}
+#problem .why-now-kicker{
+  margin:0 0 clamp(15px,2.8vh,30px);
+  font-family:var(--font-display);
+  font-size:clamp(15px,1.12vw,19px);
+  line-height:1.35;
+  letter-spacing:.13em;
+  color:var(--paper);
+}
+#problem .why-now-title{
+  max-width:1400px;
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(44px,4.35vw,81px);
+  line-height:1.16;
+  letter-spacing:-.037em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  color:var(--paper);
+}
+#problem .why-now-title .why-now-title-focus{
+  color:var(--blue);
+}
+#problem .why-now-main{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  align-items:end;
+  gap:clamp(38px,6.5vw,112px);
+  width:100%;
+}
+#problem .why-now-metric{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+#problem .why-now-metric-label,
+#problem .why-now-context-kicker{
+  font-family:var(--font-display);
+  font-size:clamp(15px,1.08vw,19px);
+  line-height:1.4;
+  letter-spacing:.085em;
+  color:var(--paper);
+}
+#problem .why-now-metric-label{
+  margin:0 0 clamp(5px,1.3vh,16px);
+}
+#problem .why-now-metric-figure{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(100px,12.8vw,220px);
+  line-height:.96;
+  letter-spacing:-.065em;
+  font-variant-numeric:lining-nums tabular-nums;
+  white-space:nowrap;
+  color:var(--blue);
+}
+#problem .why-now-metric-explain{
+  margin:clamp(12px,1.7vh,20px) 0 0;
+  font-family:var(--font-body);
+  font-size:clamp(18px,1.4vw,23px);
+  line-height:1.48;
+  color:var(--paper);
+  word-break:keep-all;
+}
+#problem .why-now-metric-period{
+  margin:4px 0 0;
+  font-family:var(--font-body);
+  font-size:clamp(16px,1.15vw,20px);
+  line-height:1.4;
+  color:var(--paper);
+}
+#problem .why-now-context{
+  min-width:0;
+  max-width:575px;
+  padding-bottom:clamp(7px,1.5vh,21px);
+}
+#problem .why-now-context-kicker{
+  margin:0 0 clamp(16px,2.5vh,29px);
+}
+#problem .why-now-context h3{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:clamp(30px,2.8vw,52px);
+  line-height:1.26;
+  letter-spacing:-.024em;
+  word-break:keep-all;
+  color:var(--paper);
+}
+#problem .why-now-context > p:last-child{
+  margin:clamp(16px,2.4vh,29px) 0 0;
+  font-family:var(--font-body);
+  font-size:clamp(19px,1.42vw,24px);
+  line-height:1.63;
+  color:var(--paper);
+  word-break:keep-all;
+}
+#problem .why-now-conclusion{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:clamp(8px,1.3vh,17px);
+  min-width:0;
+}
+#problem .why-now-conclusion strong{
+  font-family:var(--font-display);
+  font-size:clamp(25px,2.3vw,39px);
+  line-height:1.32;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+  color:var(--paper);
+}
+#problem .why-now-source{
+  margin:0;
+  max-width:1340px;
+  font-family:var(--font-body);
+  font-size:clamp(14px,.93vw,16px);
+  line-height:1.45;
+  color:var(--paper);
+  opacity:.84;
+  word-break:keep-all;
+}
+@media(max-width:1150px){
+  #problem .why-now-shell{gap:clamp(30px,4vh,48px)}
+  #problem .why-now-title{font-size:clamp(42px,5vw,65px)}
+  #problem .why-now-main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px}
+  #problem .why-now-metric-figure{font-size:clamp(90px,11.9vw,165px)}
+  #problem .why-now-context h3{font-size:clamp(29px,3.2vw,42px)}
+}
+@media(max-height:800px) and (min-width:901px){
+  #problem.why-now-story{padding-block:clamp(24px,3.5vh,43px)}
+  #problem .why-now-shell{gap:clamp(19px,3.2vh,32px)}
+  #problem .why-now-kicker{margin-bottom:12px}
+  #problem .why-now-title{font-size:clamp(40px,3.8vw,71px);line-height:1.13}
+  #problem .why-now-metric-figure{font-size:clamp(94px,11vw,176px)}
+  #problem .why-now-metric-label{margin-bottom:6px}
+  #problem .why-now-metric-explain{margin-top:8px}
+  #problem .why-now-context-kicker{margin-bottom:10px}
+  #problem .why-now-context h3{font-size:clamp(29px,2.55vw,45px)}
+  #problem .why-now-context > p:last-child{margin-top:12px;font-size:clamp(18px,1.3vw,22px)}
+  #problem .why-now-conclusion strong{font-size:clamp(24px,2vw,35px)}
+}
+@media(max-width:900px){
+  #problem.why-now-story{
+    min-height:calc(100svh - 78px);
+    padding:60px 24px 45px;
+    overflow:visible;
+  }
+  #problem .why-now-shell{gap:35px}
+  #problem .why-now-title{font-size:clamp(40px,6vw,59px)}
+  #problem .why-now-main{grid-template-columns:1fr;gap:28px}
+  #problem .why-now-metric-figure{font-size:clamp(92px,17vw,165px)}
+  #problem .why-now-context{max-width:750px;padding-bottom:0}
+  #problem .why-now-context h3{font-size:clamp(32px,5vw,47px)}
+}
+@media(max-width:760px){
+  #problem.why-now-story{
+    min-height:calc(100svh - 68px);
+    scroll-margin-top:68px;
+    padding:clamp(44px,8vh,78px) 20px 39px;
+  }
+  #problem .why-now-shell{gap:31px}
+  #problem .why-now-kicker{font-size:15px;letter-spacing:.085em;margin-bottom:18px}
+  #problem .why-now-title{font-size:clamp(37px,8.4vw,58px);line-height:1.2}
+  #problem .why-now-metric-label{font-size:15px}
+  #problem .why-now-metric-figure{font-size:clamp(84px,20vw,145px)}
+  #problem .why-now-metric-explain{font-size:19px}
+  #problem .why-now-metric-period{font-size:17px}
+  #problem .why-now-context-kicker{font-size:15px;margin-bottom:12px}
+  #problem .why-now-context h3{font-size:clamp(30px,7vw,45px)}
+  #problem .why-now-context > p:last-child{font-size:19px}
+  #problem .why-now-conclusion strong{font-size:clamp(24px,5.5vw,34px)}
+  #problem .why-now-source{font-size:14px;line-height:1.5}
+}
