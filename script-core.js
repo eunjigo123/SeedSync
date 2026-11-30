@@ -163,6 +163,66 @@ $$('[data-carousel]').forEach((carousel) => {
   const fill = $('.carousel-progress-fill', carousel);
   if (!track || !cards.length) return;
 
+  // Research cards use an explicit selection, independent of the visible center.
+  if (carousel.hasAttribute('data-crop-data')) {
+    let selected = 0, down = false, startX = 0, startScroll = 0, moved = false;
+    const select = (index, scroll = true) => {
+      selected = Math.max(0, Math.min(cards.length - 1, index));
+      cards.forEach((card, i) => {
+        card.classList.toggle('is-current', i === selected);
+        card.setAttribute('aria-pressed', String(i === selected));
+      });
+      syncCropData(cards[selected]);
+      if (count) count.textContent = String(selected + 1).padStart(2,'0') + ' / ' + String(cards.length).padStart(2,'0');
+      if (fill) fill.style.width = ((selected + 1) / cards.length * 100) + '%';
+      if (prev) prev.disabled = selected === 0;
+      if (next) next.disabled = selected === cards.length - 1;
+      if (scroll) {
+        const card = cards[selected], box = track.getBoundingClientRect(), rect = card.getBoundingClientRect();
+        const left = track.scrollLeft + rect.left - box.left - (track.clientWidth - rect.width) / 2;
+        track.scrollTo({left, behavior: reduceMotion ? 'auto' : 'smooth'});
+      }
+    };
+    prev?.addEventListener('click', () => select(selected - 1));
+    next?.addEventListener('click', () => select(selected + 1));
+    cards.forEach((card,i) => card.addEventListener('click', event => {
+      if (moved && event.detail !== 0) { event.preventDefault(); return; }
+      select(i);
+    }));
+    track.addEventListener('pointerdown', event => {
+      moved = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      down = true; startX = event.clientX; startScroll = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', event => {
+      if (!down) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 8) {
+        moved = true; track.classList.add('dragging');
+        track.setPointerCapture?.(event.pointerId);
+      }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    const end = () => {
+      if (!down) return;
+      down = false; track.classList.remove('dragging');
+      if (!moved) return;
+      const box = track.getBoundingClientRect();
+      const center = box.left + box.width / 2;
+      const nearest = cards.reduce((best, card, i) => {
+        const r = card.getBoundingClientRect(), b = cards[best].getBoundingClientRect();
+        return Math.abs(r.left + r.width / 2 - center) < Math.abs(b.left + b.width / 2 - center) ? i : best;
+      }, 0);
+      select(nearest);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('pointerleave', () => { if (down && !moved) down = false; });
+    select(0, false);
+    return;
+  }
+
+
   let dragging = false;
   let startX = 0;
   let startScroll = 0;
