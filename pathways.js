@@ -46,10 +46,26 @@
 
       if (eligible.matches && panels.length === 2) {
         const viewportHeight = window.innerHeight;
-        // Pin only if both complete panels fit at the current font and viewport sizes
-        const fits = panels.every((panel) =>
-          panel.scrollHeight <= viewportHeight + 2
-        ) && section.scrollHeight <= viewportHeight + 2;
+
+        // Measure what each panel actually needs, including measured header space
+        // and the link. scrollHeight alone can include extra flex/grid space
+        // even when all of the content fits one viewport.
+        const fits = panels.every((panel) => {
+          const headerContent = panel.firstElementChild;
+          const serviceContent = panel.lastElementChild;
+          if (!headerContent || !serviceContent) return false;
+
+          const styles = window.getComputedStyle(panel);
+          const top = parseFloat(styles.paddingTop) || 0;
+          const bottom = parseFloat(styles.paddingBottom) || 0;
+          const gap = parseFloat(styles.rowGap) || 0;
+          const headerHeight = headerContent.getBoundingClientRect().height;
+          const serviceHeight = serviceContent.getBoundingClientRect().height;
+          const needed = top + bottom + gap + headerHeight + serviceHeight;
+
+          return needed <= viewportHeight + 2;
+        });
+
         if (fits) track.classList.add('is-scroll-pinned');
       }
       scheduleHold();
