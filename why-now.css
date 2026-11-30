@@ -149,7 +149,7 @@
 #problem-response.why-now-response{
   display:grid;
   grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);
-  min-height:calc(100svh - 78px);
+  min-height:100svh;
   background:var(--paper);
   color:var(--navy);
   scroll-margin-top:78px;
@@ -157,7 +157,7 @@
 }
 #problem-response .why-now-response-media{
   position:relative;
-  min-height:calc(100svh - 78px);
+  min-height:100svh;
   margin:0;
   overflow:hidden;
   background:rgba(21,50,74,.07);
