@@ -89,62 +89,6 @@ if (reduceMotion) {
   $$('.reveal').forEach((el) => revealObserver.observe(el));
 }
 
-/* Problem: three problems, then the UI clears for the brand statement. */
-const problemData = [
-  {
-    number: '01', label: 'DIFFERENT CROPS', title: '작물마다 다릅니다.',
-    description: '인삼과 고추가 같은 환경을 필요로 하지 않듯, 종자마다 발아와 초기 생육에 필요한 조건이 다릅니다.',
-    meta: '온도 · 수분 · 습도 · 광 환경'
-  },
-  {
-    number: '02', label: 'ENVIRONMENT CHANGE', title: '환경은 계속 변합니다.',
-    description: '과습은 곰팡이와 입고병 위험을 높이고, 수분이 부족하면 발아와 초기 생육이 불안정해질 수 있습니다. 기온과 습도 역시 하루 동안 계속 달라집니다.',
-    meta: '변화하는 환경을 반복적으로 확인해야 합니다.'
-  },
-  {
-    number: '03', label: 'REPETITIVE MANAGEMENT', title: '관리는 반복됩니다.',
-    description: '확인하고, 물을 주고, 환기하고, 다시 상태를 확인합니다. 기존 육묘에서는 이러한 관리가 작업자의 경험과 반복 노동에 크게 의존합니다.',
-    meta: 'CHECK → WATER → VENTILATE → CHECK'
-  }
-];
-const problemSteps = $$('.problem-step');
-const problemStage = $('#problemStage');
-const problemNumber = $('#problemNumber');
-const problemLabel = $('#problemLabel');
-const problemTitle = $('#problemTitle');
-const problemDescription = $('#problemDescription');
-const problemMeta = $('#problemMeta');
-const problemIcons = $$('[data-problem-icon]');
-let currentProblem = 0;
-
-const setProblem = (index) => {
-  if (!problemStage) return;
-  if (index >= problemData.length) {
-    problemStage.style.opacity = '0';
-    problemStage.style.pointerEvents = 'none';
-    return;
-  }
-  problemStage.style.opacity = '1';
-  problemStage.style.pointerEvents = '';
-  currentProblem = index;
-  const data = problemData[index];
-  if (problemNumber) problemNumber.textContent = data.number;
-  if (problemLabel) problemLabel.textContent = data.label;
-  if (problemTitle) problemTitle.textContent = data.title;
-  if (problemDescription) problemDescription.textContent = data.description;
-  if (problemMeta) problemMeta.textContent = data.meta;
-  problemIcons.forEach((icon, i) => icon.classList.toggle('active', i === index));
-};
-setProblem(0);
-if (problemSteps.length) {
-  const problemObserver = new IntersectionObserver((entries) => {
-    const active = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!active) return;
-    setProblem(Number(active.target.dataset.problem || 0));
-  }, { threshold: [.2, .5, .75], rootMargin: '-25% 0px -35% 0px' });
-  problemSteps.forEach((step) => problemObserver.observe(step));
-}
-
 /* Products keep the existing split, but give the flagship priority. */
 const productSplit = $('#productSplit');
 $$('[data-product-choice]').forEach((choice) => {
