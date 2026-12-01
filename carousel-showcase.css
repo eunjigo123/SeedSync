@@ -826,3 +826,7 @@
  .site-footer.compact-footer .footer-links{justify-content:flex-start;gap:10px 18px}
  #contact.showcase-last .section-title{font-size:clamp(29px,7vw,48px)}
 }
+
+/* Single closing CTA */
+#contact.showcase-last .showcase-last-actions{justify-content:center;align-items:center}
+#contact.showcase-last .showcase-last-button-primary{width:min(100%,340px);min-width:0}
