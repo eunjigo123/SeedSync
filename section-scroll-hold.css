@@ -58,3 +58,8 @@
     box-sizing:border-box;
   }
 }
+
+@media(min-width:1101px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .scroll-hold-track[data-scroll-hold="configuration"].is-scroll-pinned{height:calc(100svh - var(--configuration-header,78px) + clamp(320px,60svh,650px));overflow:visible}
+ .scroll-hold-track[data-scroll-hold="configuration"].is-scroll-pinned>#products.configuration-section{position:sticky;top:var(--configuration-header,78px);height:calc(100svh - var(--configuration-header,78px));min-height:0;overflow:visible;margin:0}
+}
