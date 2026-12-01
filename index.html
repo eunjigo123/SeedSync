@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="video-enhancements.css">
   <link rel="stylesheet" href="showcase-scenes.css">
-  <link rel="stylesheet" href="carousel-showcase.css?v=20261201-interview-lock">
+  <link rel="stylesheet" href="carousel-showcase.css?v=20261201-closing">
   <link rel="stylesheet" href="why-now.css">
 <link rel="stylesheet" href="product-audience.css">
 <link rel="stylesheet" href="section-scroll-hold.css">
@@ -419,7 +419,8 @@
   
 
   <!-- Closing scene: existing last video and lazy playback are preserved. -->
-  <section class="final-cta final-cta-video showcase-last" id="contact" aria-labelledby="lastHeadline">
+  <div class="research-hold" data-research-hold="closing">
+<section class="final-cta final-cta-video showcase-last" id="contact" aria-labelledby="lastHeadline">
     <video class="seed-video-break-media" muted loop playsinline preload="none" aria-label="SeedSync 마지막 소개 영상" aria-hidden="true">
       <source data-src="last%20(1).mp4" type="video/mp4">
     </video>
@@ -444,6 +445,7 @@
       <a class="showcase-last-partner" href="contact.html?type=partner">기관·기업 협업 문의 <span aria-hidden="true">↗</span></a>
     </div>
   </section>
+</div>
 </main>
 
 <dialog id="productDialog" aria-labelledby="productDialogTitle">
@@ -454,13 +456,14 @@
   <div class="dialog-shell"><button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button><p class="dialog-kicker">FIELD PROOF</p><h2 class="dialog-title" id="proofDialogTitle">실증 현황</h2><div id="proofDialogContent"></div></div>
 </dialog>
 
-<footer class="site-footer">
-  <div class="footer-brand"><a class="brand" href="#home"><span>SeedSync</span></a><p>작물에 맞는 환경, 자동으로 완성하다.</p></div>
-  <div><b>PRODUCTS</b><a href="seedoptima-bed.html">Seed Optima Bed</a><a href="premium-seedlings.html">Premium Seedlings</a><a href="rental.html">Rental</a></div>
-  <div><b>RESULTS</b><a href="#field-stories">Field Stories</a></div>
-  <div><b>RESOURCES</b><a href="#crop-data">Crop Data</a></div>
-  <div><b>COMPANY</b><a href="contact.html">Contact</a></div>
-  <p class="footer-message">작물의 가능성이 환경 때문에 흔들리지 않도록.</p>
+<footer class="site-footer compact-footer">
+  <div class="footer-brand"><a class="brand" href="#hero"><span>SeedSync</span></a><p>작물에 맞는 환경, 자동으로 완성하다.</p></div>
+  <nav class="footer-links" aria-label="하단 메뉴">
+    <a href="seedoptima-bed.html">Seed Optima Bed</a>
+    <a href="premium-seedlings.html">Premium Seedlings</a>
+    <a href="rental.html">렌탈 서비스</a>
+    <a href="contact.html">문의하기</a>
+  </nav>
   <p class="footer-copy">© 2026 SeedSync</p>
 </footer>
 <script src="script.js?v=20261130-research"></script>
@@ -468,7 +471,7 @@
 <script src="video-playback.js"></script>
 <script src="showcase-scenes.js" defer></script>
 <script src="showcase-middle-fit.js" defer></script>
-<script src="section-scroll-hold.js?v=20261201-interview-lock" defer></script>
+<script src="section-scroll-hold.js?v=20261201-closing" defer></script>
 <script src="pathways.js" defer></script>
 </body>
 </html>
