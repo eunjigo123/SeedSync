@@ -94,6 +94,21 @@
         const growerTrack = tracks.find((track) => track.dataset.scrollHold === 'growers');
         growerTrack?.classList.add('is-scroll-pinned');
       }
+      // Configuration is independently eligible on smaller desktop viewports.
+      const configuration=tracks.find(track=>track.dataset.scrollHold==='configuration');
+      if(configuration){
+        configuration.classList.remove('is-scroll-pinned');
+        const scene=configuration.firstElementChild;
+        const inset=Math.ceil(siteHeader?.getBoundingClientRect().height||78);
+        configuration.style.setProperty('--configuration-header',inset+'px');
+        const available=window.innerHeight-inset;
+        const content=scene?.querySelector('.configuration-shell');
+        if(scene&&content&&window.matchMedia('(min-width:1101px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches){
+          const style=getComputedStyle(scene);
+          const needed=content.offsetHeight+(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+          if(needed<=available-2)configuration.classList.add('is-scroll-pinned');
+        }
+      }
       scheduleHoldState();
     };
 
