@@ -204,6 +204,13 @@
         track.classList.remove('is-scroll-pinned');
         track.style.setProperty('--research-header', inset + 'px');
         const available = window.innerHeight - inset;
+        if(track.dataset.researchHold === 'closing'){
+          const inner=scene.querySelector('.showcase-last-inner');
+          const style=getComputedStyle(scene);
+          const needed=(inner?.offsetHeight || 0)+px(style.paddingTop)+px(style.paddingBottom);
+          if(desktop.matches && motion.matches && inner && needed <= window.innerHeight + 2) track.classList.add('is-scroll-pinned');
+          continue;
+        }
         const crop = scene.id === 'crop-data';
         if(crop){
           scene.style.removeProperty('--research-content-width');
