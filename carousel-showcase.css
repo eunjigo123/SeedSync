@@ -712,3 +712,37 @@
    position:sticky;top:var(--research-header);height:calc(100svh - var(--research-header));min-height:0;margin:0;overflow:visible;
  }
 }
+
+
+/* Five field interview photographs: compact, viewport-aware editorial slider. */
+#field-stories.field-stories.section{
+  box-sizing:border-box;
+  min-height:calc(100svh - 78px);
+  height:auto;
+  padding:clamp(18px,3svh,32px) var(--pad-x);
+  display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(8px,1.5svh,16px);
+  scroll-margin-top:78px;
+}
+#field-stories > .section-head{margin:0 auto;align-items:center;gap:clamp(16px,3vw,45px)}
+#field-stories .section-kicker{margin:0 0 6px;font-size:clamp(12px,1.7svh,16px)}
+#field-stories .section-title{font-size:clamp(30px,min(3.3vw,6svh),56px);line-height:1.1;margin:0}
+#field-stories .section-head > p{font-size:clamp(15px,2.2svh,20px);line-height:1.5;margin:0;padding:0}
+#field-stories .story-slider{margin:0 auto;min-width:0}
+#field-stories .story-slide{box-sizing:border-box;min-width:0;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,55px);align-items:center}
+#field-stories .story-visual{display:block;min-height:0;height:auto;width:100%;max-width:calc(clamp(140px,100svh - 350px,420px)*1.25);aspect-ratio:5/4;padding:0;margin:0 auto;border:0;border-radius:12px;background:none;overflow:hidden}
+#field-stories .story-visual::before,#field-stories .story-visual::after{display:none}
+#field-stories .story-visual img{display:block;width:100%;height:100%;object-fit:cover}
+#field-stories .story-copy h3{font-size:clamp(28px,min(4vw,6svh),54px);line-height:1.12;margin:10px 0 14px}
+#field-stories .story-copy p{font-size:clamp(16px,2.5svh,22px);line-height:1.55;margin:0;word-break:keep-all}
+#field-stories .story-controls{margin-top:10px;gap:12px}
+#field-stories .story-controls button{width:38px;height:38px;border:1px solid var(--navy);border-radius:50%;font-size:22px}
+#field-stories .story-progress i{width:20%}
+#field-stories .next-field{margin:0 auto;padding-top:8px;font-size:14px;gap:12px}
+#field-stories > .reveal{opacity:1;transform:none;transition:none}
+@media(max-width:900px){
+ #field-stories.field-stories.section{min-height:0;padding-block:45px}
+ #field-stories .story-slide,#field-stories > .section-head{grid-template-columns:1fr;gap:15px}
+ #field-stories .story-visual{max-width:100%}
+ #field-stories .story-copy{max-width:none}
+}
