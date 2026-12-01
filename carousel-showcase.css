@@ -659,3 +659,56 @@
  .research-hold.is-scroll-pinned>#premium-feature,
  .research-hold.is-scroll-pinned>#crop-data{position:sticky;top:var(--research-header);height:calc(100svh - var(--research-header));min-height:0;margin:0;overflow:visible}
 }
+
+
+/* Measured crop stage: budget every visible row before sizing the photos.
+   Keep three full 5:4 cards, no crop or letterbox, with aligned stage edges. */
+@media(min-width:1101px) and (min-height:600px){
+ #crop-data.crop-section.seedling{
+   --research-content-width: min(100%, 1120px);
+   min-height:calc(100svh - var(--research-header));
+   padding-block:10px;
+   gap:8px;
+   justify-content:center;
+ }
+ #crop-data.crop-section.seedling > .crop-head,
+ #crop-data.crop-section.seedling > .crop-data-panel,
+ #crop-data.crop-section.seedling > .crop-track,
+ #crop-data.crop-section.seedling > .carousel-footer,
+ #crop-data.crop-section.seedling > .section-actions{
+   width:var(--research-content-width);
+   max-width:100%;
+   margin:0 auto;
+   flex:0 0 auto;
+   box-sizing:border-box;
+ }
+ #crop-data .crop-head{column-gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}
+ #crop-data .crop-head .section-kicker{font-size:12px;line-height:1.2;padding:3px 9px;margin-bottom:4px}
+ #crop-data .crop-title{font-size:clamp(25px,3.9svh,39px);line-height:1.08}
+ #crop-data .crop-summary-metric strong{font-size:clamp(18px,2.8svh,25px)}
+ #crop-data .crop-summary-metric span{font-size:13px}
+ #crop-data .crop-head .seedling-carousel-controls .carousel-arrow{width:38px;height:38px;min-width:38px;font-size:20px}
+ #crop-data .crop-data-panel{padding:8px 14px;border-radius:12px}
+ #crop-data .crop-data-panel .meta,#crop-data .crop-data-panel dt{font-size:12px}
+ #crop-data .crop-data-panel h3{font-size:clamp(24px,3.8svh,34px)}
+ #crop-data .crop-data-panel dd{font-size:clamp(14px,2.1svh,18px);margin-top:3px}
+ #crop-data .crop-track{--carousel-gap:16px;padding:2px 0 3px;align-items:stretch}
+ #crop-data .crop-card{flex:0 0 calc((100% - 2 * var(--carousel-gap))/3)}
+ #crop-data .crop-card img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+ #crop-data .crop-card .meta{font-size:12px;line-height:1.2;padding:6px 10px 0}
+ #crop-data .crop-card h4{font-size:clamp(17px,2.8svh,24px);min-height:30px;padding:3px 10px 7px;line-height:1.1}
+ #crop-data .crop-card h4::after{width:25px;height:25px;flex-basis:25px;font-size:16px}
+ #crop-data .carousel-footer{padding:0}
+ #crop-data .carousel-count{font-size:13px}
+ #crop-data .section-actions{gap:12px}
+ #crop-data .section-actions .text-link{min-height:18px;font-size:13px;line-height:1.2;padding-bottom:2px}
+ #crop-data > .reveal{opacity:1;transform:none;transition:none}
+}
+@media(min-width:1101px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .research-hold[data-research-hold="carousel"].is-scroll-pinned{
+   height:calc(100svh - var(--research-header) + clamp(280px,48svh,520px));
+ }
+ .research-hold[data-research-hold="carousel"].is-scroll-pinned>#crop-data.crop-section.seedling{
+   position:sticky;top:var(--research-header);height:calc(100svh - var(--research-header));min-height:0;margin:0;overflow:visible;
+ }
+}
