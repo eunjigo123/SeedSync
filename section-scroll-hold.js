@@ -131,13 +131,44 @@
 })();
 
 
-/* Independent research stage holds. Only pin when content actually fits. */
+/* Independent research stage holds; measure the actual crop stage rows. */
 (() => {
   const init = () => {
     const tracks = [...document.querySelectorAll('.research-hold')];
     const header = document.querySelector('#header');
     const eligible = matchMedia('(min-width:1101px) and (min-height:700px) and (prefers-reduced-motion:no-preference)');
+    const desktop = matchMedia('(min-width:1101px) and (min-height:600px)');
+    const motion = matchMedia('(prefers-reduced-motion:no-preference)');
     let frame = 0;
+    const px = v => parseFloat(v) || 0;
+    const fitCrop = (scene, available) => {
+      const track = scene.querySelector('.crop-track');
+      const card = track?.querySelector('.crop-card');
+      if (!card) return;
+      const style = getComputedStyle(scene);
+      const innerWidth = scene.clientWidth - px(style.paddingLeft) - px(style.paddingRight);
+      const maxWidth = Math.min(innerWidth, 1320);
+      if (maxWidth <= 0) return;
+      scene.style.setProperty('--research-content-width', maxWidth + 'px');
+      const fits = () => {
+        const s = getComputedStyle(scene);
+        const children = [...scene.children].filter(el => getComputedStyle(el).display !== 'none');
+        const total = children.reduce((sum, el) => {
+          const t = getComputedStyle(el);
+          return sum + el.offsetHeight + px(t.marginTop) + px(t.marginBottom);
+        }, 0) + Math.max(0,children.length-1)*px(s.rowGap) + px(s.paddingTop)+px(s.paddingBottom)+px(s.borderTopWidth)+px(s.borderBottomWidth);
+        return total <= available - 8;
+      };
+      let low = Math.min(650,maxWidth), high = maxWidth;
+      scene.style.setProperty('--research-content-width', low+'px');
+      if (!fits()) return;
+      for(let n=0;n<10;n++){
+        const mid = (low+high)/2;
+        scene.style.setProperty('--research-content-width',mid+'px');
+        if(fits()) low=mid; else high=mid;
+      }
+      scene.style.setProperty('--research-content-width',Math.floor(low)+'px');
+    };
     const sync = () => {
       frame = 0;
       const inset = Math.ceil(header?.getBoundingClientRect().height || 78);
@@ -146,11 +177,14 @@
         if (!scene) continue;
         track.classList.remove('is-scroll-pinned');
         track.style.setProperty('--research-header', inset + 'px');
-        if (!eligible.matches) continue;
         const available = window.innerHeight - inset;
-        if (scene.getBoundingClientRect().height <= available + 2 && scene.scrollHeight <= available + 2) {
-          track.classList.add('is-scroll-pinned');
+        const crop = scene.id === 'crop-data';
+        if(crop){
+          scene.style.removeProperty('--research-content-width');
+          if(desktop.matches) fitCrop(scene,available);
         }
+        if (!(crop ? desktop.matches && motion.matches : eligible.matches)) continue;
+        if (scene.offsetHeight <= available + 2 && scene.scrollHeight <= available + 2) track.classList.add('is-scroll-pinned');
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
@@ -158,7 +192,7 @@
     window.addEventListener('resize',schedule,{passive:true});
     window.addEventListener('load',schedule,{once:true});
     window.visualViewport?.addEventListener('resize',schedule,{passive:true});
-    eligible.addEventListener?.('change',schedule);
+    [eligible,desktop,motion].forEach(m=>m.addEventListener?.('change',schedule));
     if (header && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
     document.fonts?.ready.then(schedule).catch(()=>{});
   };
