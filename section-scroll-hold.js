@@ -169,6 +169,32 @@
       }
       scene.style.setProperty('--research-content-width',Math.floor(low)+'px');
     };
+    const fitExtra = (scene, available, kind) => {
+      const s = getComputedStyle(scene);
+      const width = Math.min(1320, scene.clientWidth - px(s.paddingLeft) - px(s.paddingRight));
+      const property = kind === 'equipment' ? '--equipment-width' : '--interview-photo-height';
+      scene.style.removeProperty(property);
+      if(width <= 0) return;
+      const fits = () => {
+        const style = getComputedStyle(scene);
+        const children = [...scene.children].filter(el => getComputedStyle(el).display !== 'none');
+        const total = children.reduce((sum,el) => {
+          const t = getComputedStyle(el);
+          return sum + el.offsetHeight + px(t.marginTop) + px(t.marginBottom);
+        },0) + Math.max(0,children.length-1)*px(style.rowGap) + px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth);
+        return total <= available - 6;
+      };
+      let high = kind === 'equipment' ? width : Math.min(available, width*.65/1.25);
+      let low = Math.min(high,kind === 'equipment' ? 580 : 140);
+      scene.style.setProperty(property,low+'px');
+      if(!fits()) return;
+      for(let n=0;n<12;n++){
+        const mid=(low+high)/2;
+        scene.style.setProperty(property,mid+'px');
+        if(fits()) low=mid;else high=mid;
+      }
+      scene.style.setProperty(property,Math.floor(low)+'px');
+    };
     const sync = () => {
       frame = 0;
       const inset = Math.ceil(header?.getBoundingClientRect().height || 78);
@@ -183,7 +209,13 @@
           scene.style.removeProperty('--research-content-width');
           if(desktop.matches) fitCrop(scene,available);
         }
-        if (!(crop ? desktop.matches && motion.matches : eligible.matches)) continue;
+        const kind=track.dataset.researchHold;
+        const extra=kind==='equipment'||kind==='interviews';
+        if(extra){
+          scene.style.removeProperty(kind==='equipment'?'--equipment-width':'--interview-photo-height');
+          if(desktop.matches) fitExtra(scene,available,kind);
+        }
+        if (!((crop || extra) ? desktop.matches && motion.matches : eligible.matches)) continue;
         if (scene.offsetHeight <= available + 2 && scene.scrollHeight <= available + 2) track.classList.add('is-scroll-pinned');
       }
     };
