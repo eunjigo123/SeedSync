@@ -9,7 +9,7 @@
       document.querySelector('[data-scroll-hold="configuration"]'),
       document.querySelector('[data-scroll-hold="growers"]')
     ];
-    if (tracks.some((track) => !track)) return;
+    for(let i=tracks.length-1;i>=0;i--) if(!tracks[i]) tracks.splice(i,1);
 
     const eligible = window.matchMedia(
       '(min-width: 1101px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)'
@@ -93,6 +93,20 @@
       if (!eligible.matches && growersEligible.matches) {
         const growerTrack = tracks.find((track) => track.dataset.scrollHold === 'growers');
         growerTrack?.classList.add('is-scroll-pinned');
+      }
+      // Middle video has its own eligibility; decorative video overflow is not content overflow.
+      const middleTrack=tracks.find(track=>track.dataset.scrollHold==='middle');
+      if(middleTrack){
+        middleTrack.classList.remove('is-scroll-pinned');
+        const scene=middleTrack.firstElementChild;
+        const copy=scene?.querySelector('.showcase-middle-content');
+        const middleEligible=window.matchMedia('(min-width:1101px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches;
+        if(middleEligible&&scene&&copy){
+          const inset=Math.ceil(siteHeader?.getBoundingClientRect().height||78);
+          const style=getComputedStyle(scene);
+          const required=copy.scrollHeight+inset+(parseFloat(style.paddingBottom)||0);
+          if(required<=window.innerHeight+2) middleTrack.classList.add('is-scroll-pinned');
+        }
       }
       // Configuration is independently eligible on smaller desktop viewports.
       const configuration=tracks.find(track=>track.dataset.scrollHold==='configuration');
