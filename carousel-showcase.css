@@ -746,3 +746,49 @@
  #field-stories .story-visual{max-width:100%}
  #field-stories .story-copy{max-width:none}
 }
+
+
+/* Independent full-screen holds for equipment and field interviews. */
+@media(min-width:1101px) and (min-height:600px){
+ .research-hold[data-research-hold="equipment"]>.crop-section.equipment{
+   --equipment-width:min(100%,1320px);
+   min-height:calc(100svh - var(--research-header));height:auto;
+   padding-block:12px;gap:12px;justify-content:center;scroll-margin-top:var(--research-header);
+ }
+ .research-hold[data-research-hold="equipment"]>.crop-section.equipment>:is(.crop-head,.crop-track,.carousel-footer){
+   width:var(--equipment-width);max-width:100%;margin:0 auto;flex:0 0 auto;box-sizing:border-box;
+ }
+ .research-hold .crop-section.equipment .crop-title{font-size:clamp(29px,5.4svh,48px)}
+ .research-hold .crop-section.equipment .crop-card .meta{padding:8px 12px 0}
+ .research-hold .crop-section.equipment .crop-card h4{padding:4px 12px 9px;min-height:36px;font-size:clamp(20px,3.4svh,28px)}
+ .research-hold .crop-section.equipment>.reveal{opacity:1;transform:none;transition:none}
+ #field-stories.field-stories.section{
+   --interview-photo-height:clamp(170px,100svh - var(--research-header) - 180px,650px);
+   min-height:calc(100svh - var(--research-header));height:auto;
+   padding:12px var(--pad-x);gap:8px;justify-content:center;
+   scroll-margin-top:var(--research-header);
+ }
+ #field-stories.field-stories.section>.section-head,
+ #field-stories.field-stories.section>.story-slider,
+ #field-stories.field-stories.section>.next-field{width:100%;max-width:var(--editorial-width,1320px);flex:0 0 auto;box-sizing:border-box;margin:0 auto}
+ #field-stories>.section-head{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+ #field-stories .section-title{font-size:clamp(28px,5svh,48px);line-height:1.08}
+ #field-stories .section-kicker{font-size:12px;margin-bottom:4px}
+ #field-stories .section-head>p{font-size:clamp(14px,2.1svh,19px);line-height:1.4}
+ #field-stories .story-slide{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,3vw,48px)}
+ #field-stories .story-visual{height:auto;width:min(100%,calc(var(--interview-photo-height)*1.25));max-width:none;aspect-ratio:5/4;margin:0;justify-self:start}
+ #field-stories .story-copy h3{font-size:clamp(30px,6svh,52px)}
+ #field-stories .story-copy p{font-size:clamp(15px,2.4svh,21px)}
+ #field-stories .story-controls{margin-top:7px;gap:12px}
+ #field-stories .story-controls button{height:34px;width:34px}
+ #field-stories .next-field{padding-top:6px;font-size:12px;line-height:1.3}
+}
+@media(min-width:1101px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .research-hold:is([data-research-hold="equipment"],[data-research-hold="interviews"]).is-scroll-pinned{
+   height:calc(100svh - var(--research-header) + clamp(280px,48svh,520px));
+ }
+ .research-hold.is-scroll-pinned>.crop-section.equipment,
+ .research-hold.is-scroll-pinned>#field-stories.field-stories.section{
+   position:sticky;top:var(--research-header);height:calc(100svh - var(--research-header));min-height:0;margin:0;overflow:visible;
+ }
+}
