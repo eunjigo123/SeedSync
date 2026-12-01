@@ -488,3 +488,36 @@
     padding-bottom:37px;
   }
 }
+
+
+/* Compact Products flyout: three equally readable destinations. */
+.site-header.hero-header #productsNavItem{position:relative}
+.site-header.hero-header #productsMega{position:absolute;top:100%;left:50%;width:min(460px,calc(100vw - 32px));display:grid;grid-template-columns:1fr;gap:6px;padding:10px;background:var(--paper);color:var(--navy);border:1px solid rgba(21,50,74,.16);border-radius:18px;box-shadow:0 18px 48px rgba(21,50,74,.18);transform:translate(-50%,-6px)}
+.site-header.hero-header #productsNavItem:hover #productsMega,.site-header.hero-header #productsNavItem:focus-within #productsMega,.site-header.hero-header #productsMega.open{transform:translate(-50%,0)}
+.site-header.hero-header #productsMega>a{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;align-items:center;gap:12px;min-height:0;padding:9px;border:0;border-radius:11px;background:transparent;color:var(--navy);text-decoration:none;position:relative}
+.site-header.hero-header #productsMega>a:hover,.site-header.hero-header #productsMega>a:focus-visible{background:rgba(53,174,209,.10)}
+#productsMega .mega-feature::before{display:none}
+#productsMega .mega-thumb{display:grid;place-items:center;width:76px;height:62px;border-radius:8px;overflow:hidden;background:#15324A;color:var(--paper)}
+#productsMega .mega-thumb img{width:100%;height:100%;object-fit:cover}
+#productsMega .mega-rental-icon{font-family:var(--font-display);font-size:28px;color:var(--green)}
+#productsMega .mega-content{display:grid;gap:3px;min-width:0}
+#productsMega .mega-label{font-size:10px;line-height:1.2;letter-spacing:.06em;color:var(--navy);opacity:.7}
+#productsMega .mega-title{font-size:19px;line-height:1.25;margin:0}
+#productsMega .mega-copy{font-size:12px;line-height:1.4;font-family:var(--font-body)}
+#productsMega .mega-arrow{position:static;font-size:20px;color:var(--navy);justify-self:center}
+@media(prefers-reduced-motion:reduce){#productsMega{transition:none}}
+/* Configuration stage: smaller vertical budget for laptop screens. */
+@media(min-width:1101px) and (min-height:600px){
+ #products.configuration-section{min-height:calc(100svh - var(--configuration-header,78px));padding:clamp(16px,3svh,32px) clamp(25px,4.3vw,84px);scroll-margin-top:var(--configuration-header,78px)}
+ #products .configuration-shell{gap:clamp(12px,2svh,24px)}
+ #products .configuration-title{font-size:clamp(34px,min(3.8vw,6.7svh),64px)}
+ #products .configuration-eyebrow{margin-bottom:10px}
+ #products .configuration-intro{margin-top:10px;font-size:clamp(15px,2.6svh,21px)}
+ #products .configuration-choice{min-height:0;padding:clamp(16px,3svh,32px);align-items:center;gap:clamp(12px,2vw,32px)}
+ #products .configuration-choice-label{margin-bottom:8px;font-size:clamp(12px,2svh,17px)}
+ #products .configuration-choice h3{font-size:clamp(25px,4.5svh,38px)}
+ #products .configuration-choice-copy>p:last-child{margin-top:8px;font-size:clamp(15px,2.5svh,20px);line-height:1.5}
+ #products .configuration-tray{grid-template-columns:repeat(4,clamp(16px,3svh,25px));padding:clamp(10px,1.6svh,18px);gap:8px}
+ #products .configuration-tray--custom{grid-template-columns:repeat(3,clamp(16px,3svh,25px));gap:12px}
+ #products .configuration-heading.reveal,#products .configuration-choice.reveal{opacity:1;transform:none;transition:none}
+}
