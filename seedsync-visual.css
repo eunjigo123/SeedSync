@@ -167,3 +167,121 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
  .ss-orbit,.ss-orbit-back,.detail-body .ss-detail-enter{animation:none!important}
  .ss-spotlight::before,.ss-section-rail i{transition:none}
 }
+
+/* Luminous daylight edition / 2026-12-17 v2.
+   Original video pixels are unfiltered; all embellishments are separate layers. */
+:root{
+ --ss-neon:#76ffd4;--ss-ion:#48e7ff;--ss-lime:#b7fa87;
+ --ss-dark-bg:radial-gradient(ellipse at 92% 8%,rgba(72,231,255,.27),transparent 52%),radial-gradient(ellipse at 4% 98%,rgba(118,255,212,.17),transparent 54%),linear-gradient(135deg,#20455a,#245a68 64%,#153c53);
+ --ss-light-bg:radial-gradient(ellipse at 94% 2%,rgba(72,231,255,.18),transparent 48%),radial-gradient(ellipse at 5% 95%,rgba(118,255,212,.22),transparent 54%),linear-gradient(128deg,#fff 15%,#f5faf8 57%,#eef9f6);
+ --ss-grid:linear-gradient(rgba(93,233,227,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(93,233,227,.12) 1px,transparent 1px);
+}
+.hero.hero-cinematic .hero-background-video,#middle-scene.showcase-middle video,#contact.showcase-last video{filter:none}
+.hero.hero-cinematic.showcase-hero::after{
+ background:linear-gradient(0deg,rgba(8,28,43,.27),rgba(8,28,43,.06) 35%,transparent 66%);
+}
+#middle-scene.seed-video-break.showcase-middle::after{
+ background:linear-gradient(90deg,transparent 42%,rgba(8,28,43,.05) 63%,rgba(8,28,43,.16) 100%);
+}
+#contact.final-cta.final-cta-video.showcase-last::after{
+ background:radial-gradient(ellipse at 50% 50%,rgba(8,28,43,.16),rgba(8,28,43,.035) 49%,transparent 74%);
+}
+/* Local text contrast without a full-screen dark wash. */
+.hero.hero-cinematic.showcase-hero h1 .showcase-text-line:not(.showcase-accent-line)>span,
+#middle-scene .showcase-middle-content h2,#contact.showcase-last .section-title{
+ color:#fff;text-shadow:0 2px 3px rgba(8,28,43,.68),0 4px 20px rgba(8,28,43,.48);
+}
+.hero.hero-cinematic.showcase-hero h1 .showcase-accent-line>span{
+ background-image:linear-gradient(100deg,#d8ffb0 0%,#79ffd3 33%,#67eaff 63%,#d8ffb0 100%);
+ background-size:220% 100%;filter:drop-shadow(0 2px 2px rgba(8,28,43,.8)) drop-shadow(0 0 11px rgba(93,255,218,.52));
+ animation:ss-spectrum 6s linear infinite;
+}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){
+ .hero.hero-cinematic.showcase-hero h1 .showcase-accent-line>span{background:none;-webkit-text-fill-color:#aaffda}
+}
+#middle-scene .showcase-middle-content h2 .showcase-middle-key,
+#contact.showcase-last .showcase-last-key{
+ color:#8bffdc;-webkit-text-fill-color:#8bffdc;text-shadow:0 2px 4px rgba(8,28,43,.75),0 0 18px rgba(66,255,207,.65);
+}
+.hero.hero-cinematic.showcase-hero .eyebrow,#contact.showcase-last .showcase-last-kicker{
+ color:#d4ffba;text-shadow:0 1px 4px #163b48,0 0 10px rgba(118,255,212,.55);
+}
+#middle-scene .showcase-middle-pill{
+ background:rgba(23,62,70,.4);backdrop-filter:blur(8px);border-color:rgba(118,255,212,.8);box-shadow:0 0 22px rgba(118,255,212,.3);
+}
+#contact.showcase-last .showcase-last-description{
+ background:rgba(20,51,65,.44);border-color:rgba(118,255,212,.6);box-shadow:0 0 24px rgba(72,231,255,.13);
+}
+#contact.showcase-last .showcase-last-description strong{color:#9cffe1}
+#middle-scene .showcase-middle-next,.hero .showcase-scroll-cue{ text-shadow:0 1px 5px rgba(8,28,43,.9); }
+.ss-hero-graphic{opacity:.86;color:#b2ffeb;filter:drop-shadow(0 0 5px #32e2cd) drop-shadow(0 0 16px rgba(72,231,255,.64));translate:var(--ss-dx,0px) var(--ss-dy,0px)}
+.ss-orbit{animation-duration:15s}.ss-orbit-back{animation-duration:23s}
+.ss-scene-frame{opacity:.85;filter:drop-shadow(0 0 5px #48e7ff);animation:ss-frame-breathe 4s ease-in-out infinite}
+.showcase-last-frame i{border-color:#a0ffe2;filter:drop-shadow(0 0 6px #48e7ff)}
+.showcase-label-stroke,.showcase-middle-rule,.showcase-last-kicker span{box-shadow:0 0 12px #76ffd4,0 0 25px rgba(72,231,255,.55)}
+@keyframes ss-spectrum{to{background-position:220% 0}}
+@keyframes ss-frame-breathe{0%,100%{opacity:.58}50%{opacity:.95}}
+/* Bright translucent navigation and animated neon perimeter on CTAs. */
+.site-header.hero-header,.site-header.hero-header.scrolled,.detail-body .detail-header{
+ background:rgba(249,255,252,.94);color:#153b4c;border-color:#b5e8e3;box-shadow:0 4px 24px rgba(28,109,116,.11);
+}
+.site-header.hero-header .brand,.detail-body .detail-header .brand{color:#133b4b}
+.site-header.hero-header .desktop-nav,.site-header.hero-header.scrolled .desktop-nav,.detail-body .detail-nav{
+ background:rgba(232,250,245,.93);color:#153b4c;border-color:rgba(39,165,164,.27);
+}
+.site-header.hero-header .desktop-nav>a:hover,.site-header.hero-header .desktop-nav .nav-item>a:hover,.site-header.hero-header .desktop-nav a.active,
+.site-header.hero-header .desktop-nav .nav-item:focus-within>a{background:#fff;color:#075f58;box-shadow:0 0 15px rgba(72,231,255,.38)}
+.detail-body .detail-nav a[aria-current=page],.detail-body .detail-nav a:hover{color:#087f68}
+.detail-body .detail-menu{color:#153b4c;border-color:#64c4c2}
+.site-header.hero-header .header-actions .contact-link,
+#contact.showcase-last .showcase-last-button-primary,
+.detail-body .detail-contact,.detail-body .detail-button:not(.secondary),.detail-body .dynamic-form .button{
+ background:linear-gradient(112deg,#b8fa87,#76ffd4,#6be9f5,#b8fa87);background-size:250% 100%;
+ color:#103747;border-color:#b7fff0;box-shadow:0 0 0 1px rgba(42,181,175,.19),0 0 18px rgba(66,233,205,.5),0 5px 24px rgba(29,133,145,.18);
+ animation:ss-spectrum 7s linear infinite;
+}
+.site-header .scroll-progress{height:3px;box-shadow:0 0 10px #48e7ff,0 0 18px #76ffd4}
+.site-header.hero-header #productsMega{box-shadow:0 15px 46px rgba(19,71,80,.2),0 0 0 1px rgba(72,231,255,.18)}
+/* Larger aurora surfaces: preserve the dark/light hierarchy while lifting luminance. */
+#problem .why-now-title-focus,#products .configuration-title span,.crop-section.equipment .crop-title-emphasis{color:#a9fff3}
+#problem .why-now-metric-figure{color:#a8ffda;text-shadow:0 0 18px rgba(118,255,212,.5),0 0 55px rgba(72,231,255,.27)}
+#problem .why-now-risk-copy{border-color:#76ffd4;box-shadow:-6px 0 14px -9px #76ffd4}
+#products .configuration-choice--standard,#growers .growers-offer,.crop-research-panel,#crop-data .crop-data-panel,
+.detail-body .dark .detail-card,.detail-body .detail-price-panel{
+ border-color:rgba(126,255,227,.54);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 0 23px rgba(72,231,255,.12),0 12px 30px -18px rgba(16,42,61,.34);
+}
+#products .configuration-choice--custom,#crop-data .crop-card.is-current{border-color:#29bca1;box-shadow:0 0 0 1px #b2ffdf,0 0 22px rgba(59,230,188,.29)}
+#products .configuration-tray{border-color:#77e5dc;box-shadow:0 0 22px rgba(72,231,255,.25),inset 0 0 16px rgba(72,231,255,.15)}
+#products .configuration-tray i{box-shadow:0 0 9px rgba(118,255,212,.6),inset 0 0 6px rgba(13,51,67,.2)}
+#products .configuration-tray--custom i{background:linear-gradient(135deg,#b7fa87,#39b974)}
+#growers .growers-offer-label,.crop-research-panel-head>span,.crop-research-grid article>span{color:#bbffdd}
+#value .pathways-panel--system{box-shadow:inset -2px 0 0 #76ffd4}
+#value .pathways-link span,#products .configuration-link span,#growers .growers-link span{filter:drop-shadow(0 0 6px rgba(72,231,255,.58))}
+#crop-data .crop-card:hover,.crop-section.equipment .crop-card:hover,.detail-body .detail-crop:hover{border-color:#18baae;box-shadow:inset 0 0 0 1px #7ef9d6,0 0 18px rgba(59,230,188,.32)}
+#field-stories .story-visual{outline:1px solid #83ddd0;box-shadow:0 0 0 3px rgba(118,255,212,.17),0 0 26px rgba(59,230,188,.27)}
+#field-stories .story-copy{border-color:#19bc9f}
+.ss-spotlight::before{background:radial-gradient(300px circle at var(--ss-x,50%) var(--ss-y,50%),rgba(118,255,212,.31),rgba(72,231,255,.12) 35%,transparent 85%)}
+.ss-spotlight:hover{border-color:#76ffd4}
+.ss-section-rail{background:rgba(234,255,249,.78);border-color:rgba(19,137,142,.22)}
+.ss-section-rail i{background:rgba(27,106,114,.35)}
+.ss-section-rail i.ss-active{background:#18b9a4;box-shadow:0 0 9px #48e7ff,0 0 16px #76ffd4}
+/* Scrolling aurora field, only while the corresponding section is near the viewport. */
+.ss-aurora-live{animation:ss-aurora 12s ease-in-out infinite alternate}
+@keyframes ss-aurora{0%{background-position:0 0,0 0,0 0,0 0,0 0}100%{background-position:28px 12px,28px 12px,-18px 0,18px 0,0 0}}
+/* Native pointer stays intact. The transparent overlay never catches pointer events. */
+.ss-cursor-fx{position:fixed;inset:0;width:100%;height:100%;z-index:1100;pointer-events:none!important;contain:strict;display:block}
+@media(max-width:1100px){.ss-hero-graphic{opacity:.72}}
+@media(max-width:700px){
+ .ss-hero-graphic{opacity:.55}
+ .ss-scene-frame{opacity:.55}
+ .hero.hero-cinematic.showcase-hero::after{background:linear-gradient(0deg,rgba(8,28,43,.28),transparent 68%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ss-aurora-live,.ss-scene-frame,.ss-orbit,.ss-orbit-back,
+ .hero.hero-cinematic.showcase-hero h1 .showcase-accent-line>span,
+ .site-header.hero-header .header-actions .contact-link,#contact.showcase-last .showcase-last-button-primary,
+ .detail-body .detail-contact,.detail-body .detail-button:not(.secondary),.detail-body .dynamic-form .button{animation:none!important}
+ .ss-hero-graphic{translate:none}
+ .ss-cursor-fx{display:none!important}
+}
+@media(hover:none),(pointer:coarse){.ss-cursor-fx{display:none!important}}
