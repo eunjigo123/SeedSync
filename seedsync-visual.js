@@ -18,18 +18,18 @@
         parent.appendChild(el);
         return el;
       };
-      const rings = make("g",{fill:"none",stroke:"currentColor","stroke-width":1});
-      [94,142,192,216].forEach((r,i)=>make("circle",{cx:240,cy:240,r,opacity:i===2?.6:.24},rings));
+      const rings = make("g",{fill:"none",stroke:"currentColor","stroke-width":1.45});
+      [94,142,192,216].forEach((r,i)=>make("circle",{cx:240,cy:240,r,opacity:i===2?.82:.43},rings));
       make("path",{d:"M240 14V466 M14 240H466",stroke:"currentColor","stroke-dasharray":"3 9",opacity:.26});
       const outer = make("g",{class:"ss-orbit",fill:"none",stroke:"currentColor"});
-      make("circle",{cx:240,cy:240,r:192,"stroke-width":2,"stroke-dasharray":"110 1096","stroke-linecap":"round"},outer);
+      make("circle",{cx:240,cy:240,r:192,"stroke-width":3,"stroke-dasharray":"110 1096","stroke-linecap":"round"},outer);
       make("circle",{cx:432,cy:240,r:5,fill:"#a3e8ba",stroke:"none"},outer);
       const inner = make("g",{class:"ss-orbit-back",fill:"none",stroke:"currentColor"});
-      make("circle",{cx:240,cy:240,r:142,"stroke-width":2,"stroke-dasharray":"72 820","stroke-linecap":"round"},inner);
+      make("circle",{cx:240,cy:240,r:142,"stroke-width":2.7,"stroke-dasharray":"72 820","stroke-linecap":"round"},inner);
       make("circle",{cx:240,cy:98,r:4,fill:"#35aed1",stroke:"none"},inner);
       for(let i=0;i<48;i++){
         const a=i*Math.PI/24, r=i%4===0?203:209;
-        make("line",{x1:240+r*Math.cos(a),y1:240+r*Math.sin(a),x2:240+216*Math.cos(a),y2:240+216*Math.sin(a),stroke:"currentColor",opacity:i%4===0?.65:.2});
+        make("line",{x1:240+r*Math.cos(a),y1:240+r*Math.sin(a),x2:240+216*Math.cos(a),y2:240+216*Math.sin(a),stroke:"currentColor",opacity:i%4===0?.83:.33});
       }
       hero.appendChild(svg);
       [hero,document.querySelector("#middle-scene")].filter(Boolean).forEach(section=>{
@@ -129,8 +129,8 @@
    if(hero){
     const rect=hero.getBoundingClientRect();
     if(rect.bottom>0&&rect.top<h){
-     hero.style.setProperty("--ss-dx",((x/w-.5)*38).toFixed(1)+"px");
-     hero.style.setProperty("--ss-dy",((y/h-.5)*25).toFixed(1)+"px");
+     hero.style.setProperty("--ss-dx",((x/Math.max(1,w)-.5)*Math.min(156,w*.105)).toFixed(1)+"px");
+     hero.style.setProperty("--ss-dy",((y/Math.max(1,h)-.5)*Math.min(112,h*.14)).toFixed(1)+"px");
     }
    }
    schedule();
