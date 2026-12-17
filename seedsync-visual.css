@@ -499,27 +499,6 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
  --ss-type-light:0 -1px 0 rgba(255,255,255,.80),0 2px 2px rgba(19,61,72,.14),0 4px 8px rgba(19,61,72,.10);
  --ss-type-dark:0 -1px 0 rgba(240,255,255,.19),0 2px 2px rgba(7,35,48,.35),0 4px 10px rgba(7,35,48,.20);
 }
-/* Remove the old square grid. Layer fine diagonal engraving, micro-dot detail and existing aurora. */
-#problem.why-now-story,#products.configuration-section,.crop-section.equipment[data-carousel],#value .pathways-panel--system,
-.detail-body .detail-hero:not(.paper),.detail-body .detail-section.dark,.detail-body .detail-footer{
- background-image:radial-gradient(circle,rgba(171,240,236,.17) .65px,transparent 1.2px),
- repeating-linear-gradient(135deg,transparent 0 56px,rgba(146,231,230,.075) 56px 57px,transparent 57px 113px),
- var(--ss-dark-bg);
- background-size:22px 22px,auto,100% 100%,100% 100%,100% 100%;
-}
-#problem-response .why-now-response-media{
- background:radial-gradient(ellipse at center,#fff 10%,transparent 70%),
- radial-gradient(circle,rgba(38,139,146,.16) .65px,transparent 1.2px),
- repeating-linear-gradient(135deg,transparent 0 48px,rgba(53,146,156,.08) 48px 49px,transparent 49px 97px),
- linear-gradient(140deg,#e3eee9,#f3faf6);
- background-size:auto,20px 20px,auto,auto;
-}
-#problem-response > .why-now-response-stage,#growers.growers-section,#premium-feature.crop-research-intro,
-#crop-data.crop-section.seedling,#field-stories.field-stories.section,#value .pathways-panel--seedlings,
-.detail-body .detail-hero.paper,.detail-body .detail-section:not(.dark){
- background-image:radial-gradient(circle at 1px 1px,rgba(37,144,151,.07) .65px,transparent 1.05px),var(--ss-light-bg);
- background-size:25px 25px,100% 100%,100% 100%,100% 100%;
-}
 /* Fine illuminated accent strokes, not panels or boxes. Enhance existing line elements only. */
 .hero.hero-cinematic.showcase-hero .showcase-label-stroke,
 #middle-scene .showcase-middle-rule,
