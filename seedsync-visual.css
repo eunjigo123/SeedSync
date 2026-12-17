@@ -443,9 +443,9 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
 
 /* 2026-12-17 / Scene color polish only. Keep original text layout and Gmarket Sans. */
 :root{
- --ss-video-ink:#a9d0dc;
- --ss-video-accent:#58bec9;
- --ss-video-edge:0 1px 2px rgba(20,46,64,.73),0 3px 7px rgba(20,46,64,.47),0 0 6px rgba(169,208,220,.33);
+ --ss-video-ink:#9fd9e0;
+ --ss-video-accent:#4ec7cd;
+ --ss-video-edge:0 1px 2px rgba(20,46,64,.73),0 3px 7px rgba(20,46,64,.47),0 0 6px rgba(159,217,224,.36);
 }
 .hero.hero-cinematic.showcase-hero h1,
 #middle-scene.showcase-middle .showcase-middle-content h2,
@@ -463,28 +463,116 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
 #middle-scene .showcase-middle-period,
 #contact.final-cta.final-cta-video.showcase-last .showcase-last-key{
  color:var(--ss-video-accent);-webkit-text-fill-color:var(--ss-video-accent);
- text-shadow:0 1px 2px rgba(20,46,64,.73),0 3px 7px rgba(20,46,64,.47),0 0 6px rgba(88,190,201,.33);filter:none;
+ text-shadow:0 1px 2px rgba(20,46,64,.73),0 3px 7px rgba(20,46,64,.47),0 0 6px rgba(78,199,205,.38);filter:none;
 }
 .hero.hero-cinematic.showcase-hero .eyebrow,
 #contact.showcase-last .showcase-last-kicker{
  font-family:"GMarketSansBold",var(--font-display);font-weight:400;
- color:#a1cbd7;text-shadow:var(--ss-video-edge)
+ color:#b7e2e6;text-shadow:var(--ss-video-edge)
 }
 .hero.hero-cinematic.showcase-hero .showcase-scroll-cue,
 #middle-scene .showcase-middle-next{
- color:#a9d0dc;text-shadow:var(--ss-video-edge)
+ color:#9fd9e0;text-shadow:var(--ss-video-edge)
 }
-.hero .showcase-mouse{border-color:#aecbd0}
-.hero .showcase-mouse>span{background:#aecbd0}
-#middle-scene .showcase-middle-next span{color:#58bec9}
+.hero .showcase-mouse{border-color:#b4dde1}
+.hero .showcase-mouse>span{background:#b4dde1}
+#middle-scene .showcase-middle-next span{color:#4ec7cd}
 #middle-scene .showcase-middle-pill{color:#c7dbdf;text-shadow:var(--ss-video-edge)}
 #contact.final-cta.final-cta-video.showcase-last .showcase-last-description p{
- font-family:"GMarketSansMedium",var(--font-body);font-weight:400;color:#c4d9dd;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(88,190,201,.16)
+ font-family:"GMarketSansMedium",var(--font-body);font-weight:400;color:#c4d9dd;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(78,199,205,.18)
 }
-#contact.showcase-last .showcase-last-description strong{font-family:"GMarketSansBold",var(--font-display);font-weight:400;color:#91cdd3;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(88,190,201,.16)}
+#contact.showcase-last .showcase-last-description strong{font-family:"GMarketSansBold",var(--font-display);font-weight:400;color:#a9dce2;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(78,199,205,.18)}
 /* HUD position is interpolated once per animation frame, no competing CSS transition. */
 .ss-hero-graphic{
  translate:none;transition:none;will-change:transform;
  filter:drop-shadow(0 0 4px rgba(72,231,255,.47));
 }
 @media(prefers-reduced-motion:reduce){.ss-hero-graphic{transform:none!important;will-change:auto}}
+
+/* 2026-12-17 / Turquoise Metal: restrained dimensional type and precision surfaces.
+   Existing content, video brightness, fonts, layout, header, scroll locks and HUD JS stay intact. */
+:root{
+ --ss-video-ink:#9fd9e0;
+ --ss-video-accent:#4ec7cd;
+ --ss-video-edge:0 -1px 0 rgba(230,255,255,.22),0 1px 2px rgba(12,33,45,.80),0 3px 8px rgba(12,33,45,.46),0 0 7px rgba(159,217,224,.30);
+ --ss-video-metal:0 -1px 0 rgba(230,255,255,.24),0 1px 2px rgba(12,33,45,.80),0 3px 8px rgba(12,33,45,.46),0 0 8px rgba(78,199,205,.36);
+ --ss-type-light:0 -1px 0 rgba(255,255,255,.80),0 2px 2px rgba(19,61,72,.14),0 4px 8px rgba(19,61,72,.10);
+ --ss-type-dark:0 -1px 0 rgba(240,255,255,.19),0 2px 2px rgba(7,35,48,.35),0 4px 10px rgba(7,35,48,.20);
+}
+/* Remove the old square grid. Layer fine diagonal engraving, micro-dot detail and existing aurora. */
+#problem.why-now-story,#products.configuration-section,.crop-section.equipment[data-carousel],#value .pathways-panel--system,
+.detail-body .detail-hero:not(.paper),.detail-body .detail-section.dark,.detail-body .detail-footer{
+ background-image:radial-gradient(circle,rgba(171,240,236,.17) .65px,transparent 1.2px),
+ repeating-linear-gradient(135deg,transparent 0 56px,rgba(146,231,230,.075) 56px 57px,transparent 57px 113px),
+ var(--ss-dark-bg);
+ background-size:22px 22px,auto,100% 100%,100% 100%,100% 100%;
+}
+#problem-response .why-now-response-media{
+ background:radial-gradient(ellipse at center,#fff 10%,transparent 70%),
+ radial-gradient(circle,rgba(38,139,146,.16) .65px,transparent 1.2px),
+ repeating-linear-gradient(135deg,transparent 0 48px,rgba(53,146,156,.08) 48px 49px,transparent 49px 97px),
+ linear-gradient(140deg,#e3eee9,#f3faf6);
+ background-size:auto,20px 20px,auto,auto;
+}
+#problem-response > .why-now-response-stage,#growers.growers-section,#premium-feature.crop-research-intro,
+#crop-data.crop-section.seedling,#field-stories.field-stories.section,#value .pathways-panel--seedlings,
+.detail-body .detail-hero.paper,.detail-body .detail-section:not(.dark){
+ background-image:radial-gradient(circle at 1px 1px,rgba(37,144,151,.07) .65px,transparent 1.05px),var(--ss-light-bg);
+ background-size:25px 25px,100% 100%,100% 100%,100% 100%;
+}
+/* Fine illuminated accent strokes, not panels or boxes. Enhance existing line elements only. */
+.hero.hero-cinematic.showcase-hero .showcase-label-stroke,
+#middle-scene .showcase-middle-rule,
+#contact.showcase-last .showcase-last-kicker>span{
+ background:linear-gradient(90deg,#78d8dc,#c0f4ef 55%,#53b8c7);
+ box-shadow:0 0 6px rgba(78,199,205,.32),0 1px 2px rgba(12,33,45,.27);
+}
+.hero.hero-cinematic.showcase-hero .showcase-label-stroke{height:2px}
+#heroHeadline .showcase-text-line:first-child > span{
+ color:#a9dce2;-webkit-text-fill-color:#a9dce2;
+ text-shadow:var(--ss-video-edge);
+}
+.hero.hero-cinematic.showcase-hero h1 .showcase-accent-line>span,
+#middle-scene .showcase-middle-content h2 .showcase-middle-key,
+#middle-scene .showcase-middle-period,
+#contact.final-cta.final-cta-video.showcase-last .showcase-last-key{
+ text-shadow:var(--ss-video-metal);
+}
+ /* Keep text solid as fallback. Surface sheen is a small brightness variation, not white flashing. */
+@keyframes ss-title-sheen{
+ 0%,72%,100%{filter:brightness(1)}
+ 84%{filter:brightness(1.075)}
+}
+.hero.hero-cinematic.showcase-hero.is-in-view h1,
+#middle-scene.showcase-middle.is-in-view .showcase-middle-content h2,
+#contact.showcase-last.is-in-view .section-title{
+ animation:ss-title-sheen 9s ease-in-out infinite;
+}
+/* Main non-video titles: depth without changing their existing colors or the numeric metric. */
+#problem .why-now-title,#products .configuration-title,.crop-section.equipment .crop-title,
+#value .pathways-panel--system h3,.detail-body .detail-hero:not(.paper) h1,.detail-body .detail-section.dark h2{
+ text-shadow:var(--ss-type-dark);
+}
+#problem .why-now-title-focus,#products .configuration-title span,.crop-section.equipment .crop-title-emphasis{
+ text-shadow:var(--ss-type-dark),0 0 7px rgba(141,221,223,.18);
+}
+#problem-response .why-now-response-copy h2,#growers .growers-title,#value #pathwaysTitle,
+#value .pathways-panel--seedlings h3,#premium-feature #premium-feature-title,#crop-data .crop-title,
+#field-stories .section-title,.detail-body .detail-hero.paper h1,.detail-body .detail-section:not(.dark) h2{
+ text-shadow:var(--ss-type-light);
+}
+#problem-response .why-now-response-copy h2 span,#growers .growers-title span,
+#premium-feature .premium-feature-copy h2 span,#crop-data .crop-title-emphasis,#field-stories .green-title{
+ text-shadow:var(--ss-type-light);
+}
+/* Very subtle metallic top edge on the existing scroll cue, with no added labels. */
+.hero .showcase-mouse{
+ border-color:rgba(180,221,225,.90);
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(78,199,205,.035));
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.24),0 0 7px rgba(78,199,205,.24);
+}
+.hero .showcase-mouse>span{background:#b4dde1;box-shadow:0 0 5px rgba(159,217,224,.38)}
+@media(prefers-reduced-motion:reduce){
+ .hero.hero-cinematic.showcase-hero.is-in-view h1,#middle-scene.showcase-middle.is-in-view .showcase-middle-content h2,
+ #contact.showcase-last.is-in-view .section-title{animation:none}
+}
