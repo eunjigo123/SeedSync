@@ -443,9 +443,9 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
 
 /* 2026-12-17 / Scene color polish only. Keep original text layout and Gmarket Sans. */
 :root{
- --ss-video-ink:#b4ccd2;
- --ss-video-accent:#73b8be;
- --ss-video-edge:0 1px 2px rgba(15,42,57,.78),0 3px 7px rgba(15,42,57,.48),0 0 5px rgba(115,184,190,.18);
+ --ss-video-ink:#a9d0dc;
+ --ss-video-accent:#58bec9;
+ --ss-video-edge:0 1px 2px rgba(20,46,64,.73),0 3px 7px rgba(20,46,64,.47),0 0 6px rgba(169,208,220,.33);
 }
 .hero.hero-cinematic.showcase-hero h1,
 #middle-scene.showcase-middle .showcase-middle-content h2,
@@ -463,25 +463,25 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
 #middle-scene .showcase-middle-period,
 #contact.final-cta.final-cta-video.showcase-last .showcase-last-key{
  color:var(--ss-video-accent);-webkit-text-fill-color:var(--ss-video-accent);
- text-shadow:var(--ss-video-edge);filter:none;
+ text-shadow:0 1px 2px rgba(20,46,64,.73),0 3px 7px rgba(20,46,64,.47),0 0 6px rgba(88,190,201,.33);filter:none;
 }
 .hero.hero-cinematic.showcase-hero .eyebrow,
 #contact.showcase-last .showcase-last-kicker{
  font-family:"GMarketSansBold",var(--font-display);font-weight:400;
- color:#a7c7cc;text-shadow:var(--ss-video-edge)
+ color:#a1cbd7;text-shadow:var(--ss-video-edge)
 }
 .hero.hero-cinematic.showcase-hero .showcase-scroll-cue,
 #middle-scene .showcase-middle-next{
- color:#b7d0d5;text-shadow:var(--ss-video-edge)
+ color:#a9d0dc;text-shadow:var(--ss-video-edge)
 }
 .hero .showcase-mouse{border-color:#aecbd0}
 .hero .showcase-mouse>span{background:#aecbd0}
-#middle-scene .showcase-middle-next span{color:#73b8be}
+#middle-scene .showcase-middle-next span{color:#58bec9}
 #middle-scene .showcase-middle-pill{color:#c7dbdf;text-shadow:var(--ss-video-edge)}
 #contact.final-cta.final-cta-video.showcase-last .showcase-last-description p{
- font-family:"GMarketSansMedium",var(--font-body);font-weight:400;color:#c4d9dd;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(115,184,190,.13)
+ font-family:"GMarketSansMedium",var(--font-body);font-weight:400;color:#c4d9dd;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(88,190,201,.16)
 }
-#contact.showcase-last .showcase-last-description strong{font-family:"GMarketSansBold",var(--font-display);font-weight:400;color:#9ec9cc;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(115,184,190,.13)}
+#contact.showcase-last .showcase-last-description strong{font-family:"GMarketSansBold",var(--font-display);font-weight:400;color:#91cdd3;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(88,190,201,.16)}
 /* HUD position is interpolated once per animation frame, no competing CSS transition. */
 .ss-hero-graphic{
  translate:none;transition:none;will-change:transform;
