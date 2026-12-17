@@ -443,9 +443,9 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
 
 /* 2026-12-17 / Scene color polish only. Keep original text layout and Gmarket Sans. */
 :root{
- --ss-video-ink:#c2d9df;
- --ss-video-accent:#81c6cb;
- --ss-video-edge:0 1px 2px rgba(15,42,57,.70),0 3px 8px rgba(15,42,57,.38),0 0 6px rgba(133,225,218,.16);
+ --ss-video-ink:#b4ccd2;
+ --ss-video-accent:#73b8be;
+ --ss-video-edge:0 1px 2px rgba(15,42,57,.78),0 3px 7px rgba(15,42,57,.48),0 0 5px rgba(115,184,190,.18);
 }
 .hero.hero-cinematic.showcase-hero h1,
 #middle-scene.showcase-middle .showcase-middle-content h2,
@@ -468,20 +468,20 @@ body.detail-body{background:var(--ss-light-bg);color:var(--ss-ink)}
 .hero.hero-cinematic.showcase-hero .eyebrow,
 #contact.showcase-last .showcase-last-kicker{
  font-family:"GMarketSansBold",var(--font-display);font-weight:400;
- color:#afd1d6;text-shadow:var(--ss-video-edge)
+ color:#a7c7cc;text-shadow:var(--ss-video-edge)
 }
 .hero.hero-cinematic.showcase-hero .showcase-scroll-cue,
 #middle-scene .showcase-middle-next{
- color:#c2d9df;text-shadow:var(--ss-video-edge)
+ color:#b7d0d5;text-shadow:var(--ss-video-edge)
 }
-.hero .showcase-mouse{border-color:#b9d8dc}
-.hero .showcase-mouse>span{background:#b9d8dc}
-#middle-scene .showcase-middle-next span{color:#81c6cb}
-#middle-scene .showcase-middle-pill{color:#d0e3e5}
+.hero .showcase-mouse{border-color:#aecbd0}
+.hero .showcase-mouse>span{background:#aecbd0}
+#middle-scene .showcase-middle-next span{color:#73b8be}
+#middle-scene .showcase-middle-pill{color:#c7dbdf;text-shadow:var(--ss-video-edge)}
 #contact.final-cta.final-cta-video.showcase-last .showcase-last-description p{
- font-family:"GMarketSansMedium",var(--font-body);font-weight:400;color:#d0e3e5
+ font-family:"GMarketSansMedium",var(--font-body);font-weight:400;color:#c4d9dd;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(115,184,190,.13)
 }
-#contact.showcase-last .showcase-last-description strong{font-family:"GMarketSansBold",var(--font-display);font-weight:400;color:#a6d4d6}
+#contact.showcase-last .showcase-last-description strong{font-family:"GMarketSansBold",var(--font-display);font-weight:400;color:#9ec9cc;text-shadow:0 1px 2px rgba(15,42,57,.65),0 0 4px rgba(115,184,190,.13)}
 /* HUD position is interpolated once per animation frame, no competing CSS transition. */
 .ss-hero-graphic{
  translate:none;transition:none;will-change:transform;
